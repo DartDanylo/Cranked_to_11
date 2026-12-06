@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dlpvao52d4el3"]
 
-[ext_resource type="Texture2D" uid="uid://314di8hfbjob" path="res://Untitled-2026-11-28-0931.svg" id="1_62e2m"]
 [ext_resource type="Script" uid="uid://b31c1remnqpm5" path="res://animation_player.gd" id="2_62e2m"]
 
 [sub_resource type="Animation" id="Animation_62e2m"]
@@ -64,7 +63,6 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.46, 0.46)
 offset_transform_rotation = 6.2831855
-texture = ExtResource("1_62e2m")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1268369136]
 libraries/ = SubResource("AnimationLibrary_ee4bf")
