@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://dlpvao52d4el3"]
 
+<<<<<<< HEAD
 [ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="1_sjmnu"]
 [ext_resource type="Script" uid="uid://b31c1remnqpm5" path="res://Scripts/animation_player.gd" id="2_cgmvo"]
 [ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_vh8u0"]
+=======
+[ext_resource type="Script" uid="uid://b31c1remnqpm5" path="res://animation_player.gd" id="2_62e2m"]
+>>>>>>> a3cda05c9e9f5480af9f26a348647f27a2503682
 
 [sub_resource type="Animation" id="Animation_62e2m"]
 length = 0.001
@@ -80,7 +84,10 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.46, 0.46)
 offset_transform_rotation = 6.2831855
+<<<<<<< HEAD
 texture = ExtResource("1_sjmnu")
+=======
+>>>>>>> a3cda05c9e9f5480af9f26a348647f27a2503682
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1268369136]
 libraries/ = SubResource("AnimationLibrary_ee4bf")
