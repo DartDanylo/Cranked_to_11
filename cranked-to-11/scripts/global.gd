@@ -1,6 +1,6 @@
 extends Node
 signal stat_changed(stat_name: String, value: float)
-@export var social: float = 100.0
+@export var social: int = 100.0
 @export var battery: int = 10
 @export var intoxication: int = 10
 @export var cash: int = 3
@@ -15,6 +15,8 @@ func update_stat(stat: String, amount: int):
 	elif stat == "intoxication":
 		intoxication = clamp(intoxication + amount, 0, 10)
 		stat_changed.emit("intoxication", intoxication)
+	elif stat == "cash":
+		stat_changed.emit("cash", amount)
 
 
 
