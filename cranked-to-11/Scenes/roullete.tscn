@@ -1,0 +1,272 @@
+[gd_scene format=3 uid="uid://bg0j5u082xwi0"]
+
+[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://Scripts/Rullete.gd" id="1_d04dh"]
+[ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="1_rfq40"]
+[ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_c3b6i"]
+
+[sub_resource type="Animation" id="Animation_rfq40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0usko"]
+resource_name = "spin"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(-3.1383357, 1),
+"update": 0,
+"values": [-6.283185307179586, 52.35988]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d04dh"]
+_data = {
+&"RESET": SubResource("Animation_rfq40"),
+&"spin": SubResource("Animation_0usko")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nxcm6"]
+radius = 3.3333282
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c3b6i"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ju2cq"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5xvlh"]
+radius = 5.0
+
+[node name="Roullete" type="Node2D" unique_id=1288801081]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1299333898]
+script = ExtResource("1_d04dh")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=956707154]
+anchors_preset = -1
+anchor_left = 0.41666666
+anchor_top = 0.35185185
+anchor_right = 0.5833333
+anchor_bottom = 0.6481481
+offset_left = 64.0
+offset_top = 64.0
+offset_right = -64.0
+offset_bottom = -63.99997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("1_rfq40")
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/TextureRect" unique_id=1692673068]
+libraries/ = SubResource("AnimationLibrary_d04dh")
+autoplay = &"spin"
+
+[node name="Green0" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=454148647]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Green0" unique_id=351650142]
+position = Vector2(32.666668, 4.333334)
+shape = SubResource("CircleShape2D_nxcm6")
+
+[node name="Red13" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=703052385]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red13" unique_id=988324946]
+position = Vector2(25.666668, 5.3333325)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black2" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=719930644]
+position = Vector2(-6.333334, 1.6666604)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black2" unique_id=2055866934]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red9" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=506980153]
+position = Vector2(-11.333335, 5.9999933)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red9" unique_id=618496135]
+position = Vector2(25.666668, 5.3333325)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black22" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=338526149]
+position = Vector2(-15.66667, 10.666658)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black22" unique_id=1878598780]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red21" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=532437892]
+position = Vector2(-18.000004, 17.333326)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red21" unique_id=1189763219]
+position = Vector2(25.666668, 5.3333325)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black4" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1750382796]
+position = Vector2(-21.666672, 22.666656)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black4" unique_id=1822266387]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red1" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1380568720]
+position = Vector2(-21.000006, 29.333324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red1" unique_id=1449354462]
+position = Vector2(25.666668, 5.3333325)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black6" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=767629710]
+position = Vector2(-19.666674, 35.666656)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black6" unique_id=232939744]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red15" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=47486996]
+position = Vector2(-15.000008, 41.999992)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red15" unique_id=1793890494]
+position = Vector2(25.666668, 5.3333325)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black18" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=49834732]
+position = Vector2(-10.666676, 46.666656)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black18" unique_id=534285333]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red19" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1048670029]
+position = Vector2(-4.3333426, 50.999992)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red19" unique_id=2006225457]
+position = Vector2(25.666668, 5.3333325)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black8" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=391929161]
+position = Vector2(2.3333235, 52.333324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black8" unique_id=1430599305]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red17" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1791477793]
+position = Vector2(-4.3333426, 50.999992)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red17" unique_id=1722903689]
+position = Vector2(41, 7.666669)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black14" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1042694590]
+position = Vector2(17.333324, 49.66666)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black14" unique_id=392779402]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red11" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=367740662]
+position = Vector2(8.333325, 43.66666)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red11" unique_id=1888434715]
+position = Vector2(41, 7.666669)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black20" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=431500316]
+position = Vector2(28.66666, 39.33333)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black20" unique_id=1198565263]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red7" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=929050790]
+position = Vector2(16.66666, 30.999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red7" unique_id=1042785320]
+position = Vector2(41, 7.666669)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black12" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=111684051]
+position = Vector2(32.666664, 23.333328)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black12" unique_id=1090702924]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red5" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1689017909]
+position = Vector2(15.666663, 14.999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red5" unique_id=261156578]
+position = Vector2(41, 7.666669)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black16" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=992055082]
+position = Vector2(26.333332, 9.333332)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black16" unique_id=968303293]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Red3" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1484394552]
+position = Vector2(6.333331, 2.9999924)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Red3" unique_id=1242073416]
+position = Vector2(41, 7.666669)
+shape = SubResource("CircleShape2D_c3b6i")
+
+[node name="Black10" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=1338056475]
+position = Vector2(14.666667, 0.33333015)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/TextureRect/Black10" unique_id=265815224]
+position = Vector2(26, 6.000005)
+shape = SubResource("CircleShape2D_ju2cq")
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer" unique_id=2041488513]
+anchors_preset = -1
+anchor_left = 0.47135416
+anchor_top = 0.47067901
+anchor_right = 0.5677083
+anchor_bottom = 0.5756173
+offset_left = -22.0
+offset_top = -13.0
+offset_right = -22.0
+offset_bottom = -13.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 0.31468964, 0.25023302, 1)
+theme_override_constants/outline_size = 39
+theme_override_fonts/normal_font = ExtResource("3_c3b6i")
+theme_override_font_sizes/normal_font_size = 64
+text = "22
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer" unique_id=1384354061]
+position = Vector2(578, 215)
+points = PackedVector2Array(0, 0, 0, 23.285)
+
+[node name="Area2D" type="Area2D" parent="CanvasLayer/Line2D" unique_id=410457594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Line2D/Area2D" unique_id=2043374231]
+position = Vector2(0, 23)
+shape = SubResource("CircleShape2D_5xvlh")
+
+[connection signal="area_entered" from="CanvasLayer/Line2D/Area2D" to="CanvasLayer" method="_on_area_2d_area_entered"]
