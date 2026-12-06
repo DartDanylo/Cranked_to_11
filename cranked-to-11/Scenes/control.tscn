@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://dlpvao52d4el3"]
+
+[ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="1_sjmnu"]
+[ext_resource type="Script" uid="uid://b31c1remnqpm5" path="res://Scripts/animation_player.gd" id="2_cgmvo"]
+[ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_vh8u0"]
+
+>>>>>>> 54194d8c0e2eccc32f8e89dc11a69c2af011066f
+[sub_resource type="Animation" id="Animation_62e2m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.2831855]
+}
+
+[sub_resource type="Animation" id="Animation_qtu10"]
+resource_name = "spin"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(0.32987702, 0.26794383),
+"update": 0,
+"values": [6.2831855, 62.866759656835754]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ee4bf"]
+_data = {
+&"RESET": SubResource("Animation_62e2m"),
+&"spin": SubResource("Animation_qtu10")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxcm6"]
+size = Vector2(53.778442, 36.799618)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vh8u0"]
+size = Vector2(39.885628, 36.98737)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpaqk"]
+size = Vector2(33.019753, 27.488739)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xvlh"]
+size = Vector2(64.53408, 21.779364)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_btyrf"]
+size = Vector2(65.375084, 18.829708)
+
+[node name="Control" type="Control" unique_id=875140698]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1607281817]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -367.5
+offset_top = -369.0
+offset_right = 367.5
+offset_bottom = 369.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.46, 0.46)
+offset_transform_rotation = 6.2831855
+texture = ExtResource("1_sjmnu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1268369136]
+libraries/ = SubResource("AnimationLibrary_ee4bf")
+script = ExtResource("2_cgmvo")
+
+[node name="Areas" type="Node2D" parent="TextureRect" unique_id=1043311953]
+position = Vector2(208.5, -45)
+
+[node name="Green0" type="Area2D" parent="TextureRect/Areas" unique_id=1215448611]
+position = Vector2(919.5, -151)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/Areas/Green0" unique_id=719485870]
+position = Vector2(-756.5, 247.00002)
+scale = Vector2(0.83676714, 1.3315353)
+shape = SubResource("RectangleShape2D_nxcm6")
+
+[node name="Red19" type="Area2D" parent="TextureRect/Areas" unique_id=311945580]
+position = Vector2(919.5, -151)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/Areas/Red19" unique_id=391768956]
+position = Vector2(-840.5, 259)
+scale = Vector2(0.83676714, 1.3315353)
+shape = SubResource("RectangleShape2D_vh8u0")
+
+[node name="Black 8" type="Area2D" parent="TextureRect/Areas" unique_id=1897292879]
+position = Vector2(1839, -302)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/Areas/Black 8" unique_id=1493854309]
+position = Vector2(-1826, 432)
+scale = Vector2(0.83676714, 1.3315353)
+shape = SubResource("RectangleShape2D_wpaqk")
+
+[node name="Red3" type="Area2D" parent="TextureRect/Areas" unique_id=2068327067]
+position = Vector2(3678, -604)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/Areas/Red3" unique_id=1399306717]
+position = Vector2(-3732, 788)
+scale = Vector2(0.83676714, 1.3315353)
+shape = SubResource("RectangleShape2D_5xvlh")
+
+[node name="Black22" type="Area2D" parent="TextureRect/Areas" unique_id=1614580337]
+position = Vector2(1839, -302)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/Areas/Black22" unique_id=1289552181]
+position = Vector2(-1929, 542)
+scale = Vector2(0.83676714, 1.3315353)
+shape = SubResource("RectangleShape2D_btyrf")
+
+[node name="Button" type="Button" parent="." unique_id=72730721]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = -31.0
+offset_right = 21.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Spin"
+
+[node name="Line2D" type="Line2D" parent="." unique_id=624965929]
+position = Vector2(0, -534)
+points = PackedVector2Array(588, 638, 588, 715)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1720203962]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 246.0
+offset_right = 674.0
+offset_bottom = 410.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 0.24276724, 0.25829437, 1)
+theme_override_constants/outline_size = 76
+theme_override_fonts/normal_font = ExtResource("3_vh8u0")
+theme_override_font_sizes/normal_font_size = 128
+text = "24"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="TextureRect/AnimationPlayer" method="_on_button_pressed"]

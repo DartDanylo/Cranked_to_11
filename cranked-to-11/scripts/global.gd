@@ -1,8 +1,8 @@
 extends Node
 signal stat_changed(stat_name: String, value: float)
-@export var social: float = 100.0
+@export var social: int = 2
 @export var battery: int = 10
-@export var intoxication: int = 10
+@export var intoxication: int = 0
 @export var cash: int = 3
 
 func update_stat(stat: String, amount: int):
@@ -15,6 +15,9 @@ func update_stat(stat: String, amount: int):
 	elif stat == "intoxication":
 		intoxication = clamp(intoxication + amount, 0, 10)
 		stat_changed.emit("intoxication", intoxication)
+	elif stat == "cash":
+		cash+=amount
+		stat_changed.emit("cash", amount)
 
 
 
@@ -28,3 +31,4 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cvjhue4jcrbgc"]
+
+[ext_resource type="Script" uid="uid://b5aindq8d8pvj" path="res://Scenes/progress_bar.gd" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scenes/cash.gd" id="2_qxrlw"]
+
+[node name="Game" type="Node2D" unique_id=788733651]
+
+[node name="Control" type="Control" parent="." unique_id=892913382]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 646.0
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1097457012]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -298.0
+offset_top = -166.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("1_ebmjs")
+
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1557626524]
+layout_mode = 2
+text = "Intoxication"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BatteryBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=634482666]
+layout_mode = 2
+max_value = 10.0
+step = 1.0
+value = 10.0
+script = ExtResource("1_ebmjs")
+
+[node name="Label2" type="Label" parent="Control/VBoxContainer" unique_id=1979425127]
+layout_mode = 2
+text = "Battery"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntoxicationBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=49938581]
+layout_mode = 2
+max_value = 10.0
+step = 1.0
+value = 10.0
+script = ExtResource("1_ebmjs")
+
+[node name="Label3" type="Label" parent="Control/VBoxContainer" unique_id=321409589]
+layout_mode = 2
+text = "Social"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SocialBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=1963606423]
+layout_mode = 2
+max_value = 10.0
+step = 1.0
+value = 10.0
+script = ExtResource("1_ebmjs")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=376413287]
+layout_mode = 0
+offset_right = 93.0
+offset_bottom = 40.0
+script = ExtResource("2_qxrlw")
