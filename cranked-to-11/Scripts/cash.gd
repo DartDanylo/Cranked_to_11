@@ -1,11 +1,10 @@
 extends RichTextLabel
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Global.stat_changed.connect(_refresh)
+	_refresh()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	self.text = "Cash: %d" %Global.cash
+func _refresh(_stat_name: String = "", _value: int = 0) -> void:
+	text = "Cash: $%d" % Global.cash

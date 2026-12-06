@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bg0j5u082xwi0"]
 
-[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://Scripts/Rullete.gd" id="1_d04dh"]
+[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://scripts/Rullete.gd" id="1_d04dh"]
 [ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="1_rfq40"]
 [ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_c3b6i"]
 
@@ -241,18 +241,18 @@ shape = SubResource("CircleShape2D_ju2cq")
 [node name="Text" type="RichTextLabel" parent="CanvasLayer" unique_id=2041488513]
 anchors_preset = -1
 anchor_left = 0.47135416
-anchor_top = 0.47067901
-anchor_right = 0.5677083
-anchor_bottom = 0.5756173
-offset_left = -22.0
-offset_top = -13.0
-offset_right = -22.0
-offset_bottom = -13.0
+anchor_top = 0.4753087
+anchor_right = 0.5737847
+anchor_bottom = 0.5756174
+offset_left = -25.0
+offset_top = -15.0000305
+offset_right = -25.0
+offset_bottom = -15.0000305
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 0.31468964, 0.25023302, 1)
 theme_override_constants/outline_size = 39
 theme_override_fonts/normal_font = ExtResource("3_c3b6i")
-theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/normal_font_size = 35
 text = "22
 "
 horizontal_alignment = 1
