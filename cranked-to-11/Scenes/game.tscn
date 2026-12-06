@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvjhue4jcrbgc"]
 
 [ext_resource type="Script" uid="uid://b5aindq8d8pvj" path="res://Scenes/progress_bar.gd" id="1_ebmjs"]
-[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scenes/cash.gd" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="2_qxrlw"]
 
 [node name="Game" type="Node2D" unique_id=788733651]
 

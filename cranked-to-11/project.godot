@@ -27,7 +27,8 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
-"res://Assets/Sprites/Minigames/Dice/": "gray"
+"res://Assets/Sprites/Minigames/Dice/": "gray",
+"res://Assets/Sprites/Minigames/Rullete/": "red"
 }
 
 [physics]
@@ -36,4 +37,5 @@ folder_colors={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
