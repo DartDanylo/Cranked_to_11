@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://dlpvao52d4el3"]
 
-[ext_resource type="Script" uid="uid://b31c1remnqpm5" path="res://animation_player.gd" id="2_62e2m"]
-
 [sub_resource type="Animation" id="Animation_62e2m"]
 length = 0.001
 tracks/0/type = "value"
@@ -66,7 +64,6 @@ offset_transform_rotation = 6.2831855
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1268369136]
 libraries/ = SubResource("AnimationLibrary_ee4bf")
-script = ExtResource("2_62e2m")
 
 [node name="Button" type="Button" parent="." unique_id=72730721]
 layout_mode = 1

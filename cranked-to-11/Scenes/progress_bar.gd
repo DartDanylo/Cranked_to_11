@@ -1,15 +1,15 @@
-extends ProgressBar
+extends VBoxContainer
 
-@onready var p3: ProgressBar = $"../ProgressBar3"
-@onready var p2: ProgressBar = $"../ProgressBar2"
-@onready var p1: ProgressBar = $"../ProgressBar"
+@onready var intoxication_bar: ProgressBar = $IntoxicationBar
+@onready var battery_bar: ProgressBar = $BatteryBar
+@onready var social_bar: ProgressBar = $SocialBar
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Global.stat_changed.connect(update_bar)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	p3.value = Global.social
-	p2.value = Global.intoxication
-	p1.value = Global.battery
+func update_bar(_stat_name: String= "", _value: float = 0.0) -> void:
+	social_bar.value = Global.social
+	intoxication_bar.value = Global.intoxication
+	battery_bar.value = Global.battery
