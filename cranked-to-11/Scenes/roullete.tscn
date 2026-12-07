@@ -30,9 +30,23 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 5),
-"transitions": PackedFloat32Array(-3.1383357, 1),
+"transitions": PackedFloat32Array(-2.2973945, 1),
 "update": 0,
 "values": [-6.283185307179586, 52.35988]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spin_start"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_d04dh"]
@@ -249,7 +263,7 @@ offset_top = -15.0000305
 offset_right = -25.0
 offset_bottom = -15.0000305
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(1, 0.31468964, 0.25023302, 1)
+theme_override_colors/font_outline_color = Color(0.11372549, 0.6313726, 0.08627451, 1)
 theme_override_constants/outline_size = 39
 theme_override_fonts/normal_font = ExtResource("3_c3b6i")
 theme_override_font_sizes/normal_font_size = 35
@@ -269,4 +283,5 @@ points = PackedVector2Array(0, 0, 0, 23.285)
 position = Vector2(0, 23)
 shape = SubResource("CircleShape2D_5xvlh")
 
+[connection signal="animation_finished" from="CanvasLayer/TextureRect/AnimationPlayer" to="CanvasLayer" method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="CanvasLayer/Line2D/Area2D" to="CanvasLayer" method="_on_area_2d_area_entered"]
