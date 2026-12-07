@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bu0ftqdv6r1r7"]
+
+[ext_resource type="Script" uid="uid://u8cjuxqi877b" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://caorxximxpcax" path="res://icon.svg" id="2_6t5aa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
+size = Vector2(53.5, 75.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
+size = Vector2(48, 78.5)
+
+[node name="Player" type="CharacterBody2D" unique_id=1538702977]
+script = ExtResource("1_cvnsp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=865510524]
+position = Vector2(574.5, 344)
+scale = Vector2(0.4296875, 0.609375)
+texture = ExtResource("2_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293979435]
+position = Vector2(572.75, 341.75)
+shape = SubResource("RectangleShape2D_vgqql")
+
+[node name="Interactive_zone" type="Area2D" parent="." unique_id=1625624472]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactive_zone" unique_id=932705610]
+modulate = Color(1, 1, 0.5176471, 1)
+self_modulate = Color(0.9849667, 0.9658645, 0.97604936, 1)
+position = Vector2(573, 343)
+shape = SubResource("RectangleShape2D_fkybt")
+debug_color = Color(0.6485206, 0.501939, 0.39235565, 0.41960785)
+
+[connection signal="area_entered" from="Interactive_zone" to="." method="_on_interactive_zone_area_entered"]
+[connection signal="area_exited" from="Interactive_zone" to="." method="_on_interactive_zone_area_exited"]
