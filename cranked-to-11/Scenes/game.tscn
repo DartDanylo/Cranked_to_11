@@ -1,7 +1,18 @@
 [gd_scene format=3 uid="uid://cvjhue4jcrbgc"]
 
-[ext_resource type="Script" uid="uid://b5aindq8d8pvj" path="res://Scripts/progress_bar.gd" id="1_ebmjs"]
-[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://b5aindq8d8pvj" path="res://scripts/progress_bar.gd" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://scripts/cash.gd" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://u8cjuxqi877b" path="res://Scenes/player.gd" id="3_3dryh"]
+[ext_resource type="Texture2D" uid="uid://caorxximxpcax" path="res://icon.svg" id="4_wowpa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0atab"]
+size = Vector2(53.5, 75.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h38gc"]
+size = Vector2(48, 78.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
+size = Vector2(291, 306)
 
 [node name="Game" type="Node2D" unique_id=788733651]
 
@@ -66,3 +77,34 @@ layout_mode = 0
 offset_right = 93.0
 offset_bottom = 40.0
 script = ExtResource("2_qxrlw")
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1051731466]
+script = ExtResource("3_3dryh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=436970693]
+position = Vector2(574.5, 344)
+scale = Vector2(0.4296875, 0.609375)
+texture = ExtResource("4_wowpa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1705841935]
+position = Vector2(572.75, 341.75)
+shape = SubResource("RectangleShape2D_0atab")
+
+[node name="Area2D" type="Area2D" parent="Player" unique_id=1840571953]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=1055576732]
+modulate = Color(1, 1, 0.5176471, 1)
+self_modulate = Color(0.9849667, 0.9658645, 0.97604936, 1)
+position = Vector2(573, 343)
+shape = SubResource("RectangleShape2D_h38gc")
+debug_color = Color(0.6485206, 0.501939, 0.39235565, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=679941539]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1465340873]
+position = Vector2(286.5, 354)
+shape = SubResource("RectangleShape2D_drhl0")
+
+[connection signal="area_shape_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_shape_entered"]
+[connection signal="area_shape_exited" from="Player/Area2D" to="Player" method="_on_area_2d_area_shape_exited"]
