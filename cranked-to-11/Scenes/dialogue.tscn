@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://o331sdni22"]
+
+[ext_resource type="Script" uid="uid://bcwoge5qdidcw" path="res://Scripts/dialogue.gd" id="1_dlg"]
+
+[node name="Dialogue" type="CanvasLayer" unique_id=1260714409]
+layer = 10
+script = ExtResource("1_dlg")
+
+[node name="Panel" type="Panel" parent="." unique_id=33514578]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -170.0
+offset_right = -50.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Panel" unique_id=57850367]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="Choices" type="VBoxContainer" parent="." unique_id=1248912427]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -180.0
+offset_right = -50.0
+offset_bottom = -180.0
+grow_horizontal = 0
+grow_vertical = 0
