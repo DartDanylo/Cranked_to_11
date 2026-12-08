@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/dice.gd" id="1_dice"]
+[ext_resource type="Texture2D" uid="uid://bufkrxiykfg8t" path="res://Assets/Sprites/Minigames/Dice/Dice.png" id="2_dice"]
+[ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_font"]
+[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="4_cash"]
+
+[node name="Dice" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("1_dice")
+
+[node name="PlayerDice" type="Sprite2D" parent="CanvasLayer"]
+texture_filter = 1
+position = Vector2(476, 300)
+scale = Vector2(10, 10)
+texture = ExtResource("2_dice")
+hframes = 6
+
+[node name="HouseDice" type="Sprite2D" parent="CanvasLayer"]
+texture_filter = 1
+position = Vector2(676, 300)
+scale = Vector2(10, 10)
+texture = ExtResource("2_dice")
+hframes = 6
+
+[node name="You" type="Label" parent="CanvasLayer"]
+offset_left = 426.0
+offset_top = 200.0
+offset_right = 526.0
+offset_bottom = 230.0
+text = "You"
+horizontal_alignment = 1
+
+[node name="House" type="Label" parent="CanvasLayer"]
+offset_left = 626.0
+offset_top = 200.0
+offset_right = 726.0
+offset_bottom = 230.0
+text = "House"
+horizontal_alignment = 1
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer"]
+offset_left = 426.0
+offset_top = 380.0
+offset_right = 726.0
+offset_bottom = 440.0
+theme_override_fonts/normal_font = ExtResource("3_font")
+theme_override_font_sizes/normal_font_size = 35
+text = "Roll"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer"]
+offset_left = 542.0
+offset_top = 470.0
+offset_right = 610.0
+offset_bottom = 501.0
+placeholder_text = "Bet"
+alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+offset_left = 484.0
+offset_top = 520.0
+offset_right = 668.0
+offset_bottom = 576.0
+text = "Roll"
+
+[node name="Cash" type="RichTextLabel" parent="CanvasLayer"]
+offset_right = 150.0
+offset_bottom = 40.0
+script = ExtResource("4_cash")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]

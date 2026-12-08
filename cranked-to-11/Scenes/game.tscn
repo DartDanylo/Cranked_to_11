@@ -80,4 +80,12 @@ collision_mask = 0
 position = Vector2(286.5, 354)
 shape = SubResource("RectangleShape2D_drhl0")
 
+[node name="Dice_zone" type="Area2D" parent="." unique_id=1165962263]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dice_zone" unique_id=1813252800]
+position = Vector2(870, 354)
+shape = SubResource("RectangleShape2D_drhl0")
+
 [node name="Player" parent="." unique_id=1538702977 instance=ExtResource("3_wrm1d")]

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bg0j5u082xwi0"]
 
-[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://scripts/Rullete.gd" id="1_d04dh"]
+[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://Scripts/Rullete.gd" id="1_d04dh"]
 [ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="1_rfq40"]
 [ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_c3b6i"]
+[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="4_cash1"]
 
 [sub_resource type="Animation" id="Animation_rfq40"]
 length = 0.001
@@ -30,23 +31,9 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 5),
-"transitions": PackedFloat32Array(-2.2973945, 1.8660663),
+"transitions": PackedFloat32Array(0.3, 1),
 "update": 0,
 "values": [-6.283185307179586, 52.35988]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("..")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"spin_start"
-}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_d04dh"]
@@ -323,6 +310,11 @@ offset_top = 537.0
 offset_right = 616.5
 offset_bottom = 568.0
 alignment = 1
+
+[node name="Cash" type="RichTextLabel" parent="CanvasLayer"]
+offset_right = 150.0
+offset_bottom = 40.0
+script = ExtResource("4_cash1")
 
 [connection signal="animation_finished" from="CanvasLayer/TextureRect/AnimationPlayer" to="CanvasLayer" method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="CanvasLayer/Line2D/Area2D" to="CanvasLayer" method="_on_area_2d_area_entered"]
