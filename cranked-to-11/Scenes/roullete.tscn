@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bg0j5u082xwi0"]
 
-[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://Scripts/Rullete.gd" id="1_d04dh"]
+[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://scripts/Rullete.gd" id="1_d04dh"]
 [ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="1_rfq40"]
 [ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_c3b6i"]
 
@@ -30,7 +30,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 5),
-"transitions": PackedFloat32Array(-2.2973945, 1),
+"transitions": PackedFloat32Array(-2.2973945, 1.8660663),
 "update": 0,
 "values": [-6.283185307179586, 52.35988]
 }
@@ -91,7 +91,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/TextureRect" unique_id=1692673068]
 libraries/ = SubResource("AnimationLibrary_d04dh")
-autoplay = &"spin"
 
 [node name="Green0" type="Area2D" parent="CanvasLayer/TextureRect" unique_id=454148647]
 
@@ -283,5 +282,48 @@ points = PackedVector2Array(0, 0, 0, 23.285)
 position = Vector2(0, 23)
 shape = SubResource("CircleShape2D_5xvlh")
 
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1021840162]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -89.0
+offset_top = -65.0
+offset_right = 95.5
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Bet
+"
+
+[node name="OptionButton" type="OptionButton" parent="CanvasLayer" unique_id=1965281579]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 125.0
+offset_top = -201.0
+offset_right = 195.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+item_count = 3
+popup/item_0/text = "Black"
+popup/item_0/id = 0
+popup/item_1/text = "Red"
+popup/item_1/id = 1
+popup/item_2/text = "Green"
+popup/item_2/id = 2
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer" unique_id=639078921]
+offset_left = 548.0
+offset_top = 537.0
+offset_right = 616.5
+offset_bottom = 568.0
+alignment = 1
+
 [connection signal="animation_finished" from="CanvasLayer/TextureRect/AnimationPlayer" to="CanvasLayer" method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="CanvasLayer/Line2D/Area2D" to="CanvasLayer" method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]
