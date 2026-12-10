@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 var interactive = false
 var zone_name = ""
-const SPEED = 300.0
+const SPEED = 150.0
 
 func _physics_process(delta: float) -> void:
 	if Dialogue.visible:
