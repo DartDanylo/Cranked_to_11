@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cvjhue4jcrbgc"]
 
-[ext_resource type="Script" uid="uid://b5aindq8d8pvj" path="res://Scripts/progress_bar.gd" id="1_ebmjs"]
-[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://b5aindq8d8pvj" path="res://scripts/progress_bar.gd" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://scripts/cash.gd" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://bu0ftqdv6r1r7" path="res://Scenes/player.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://d3abuqnjl5xkv" path="res://Scenes/inventory.tscn" id="4_3dryh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(291, 306)
@@ -91,3 +92,4 @@ position = Vector2(870, 354)
 shape = SubResource("RectangleShape2D_drhl0")
 
 [node name="Player" parent="." unique_id=1538702977 instance=ExtResource("3_wrm1d")]
+inventory = ExtResource("4_3dryh")
