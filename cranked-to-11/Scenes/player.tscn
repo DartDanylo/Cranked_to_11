@@ -4,36 +4,38 @@
 [ext_resource type="Texture2D" uid="uid://caorxximxpcax" path="res://icon.svg" id="2_6t5aa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
-size = Vector2(53.5, 75.5)
+size = Vector2(14.1875, 5.1875)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
-size = Vector2(48, 78.5)
+size = Vector2(14, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=1538702977]
+y_sort_enabled = true
 script = ExtResource("1_cvnsp")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=865510524]
-position = Vector2(574.5, 344)
-scale = Vector2(0.4296875, 0.609375)
-texture = ExtResource("2_6t5aa")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293979435]
-position = Vector2(572.75, 341.75)
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_vgqql")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=865510524]
+y_sort_enabled = true
+scale = Vector2(0.105, 0.105)
+texture = ExtResource("2_6t5aa")
+offset = Vector2(0, -45.815)
+
 [node name="Interactive_zone" type="Area2D" parent="." unique_id=1625624472]
+position = Vector2(0, -5)
 collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactive_zone" unique_id=932705610]
 modulate = Color(1, 1, 0.5176471, 1)
 self_modulate = Color(0.9849667, 0.9658645, 0.97604936, 1)
-position = Vector2(573, 343)
 shape = SubResource("RectangleShape2D_fkybt")
 debug_color = Color(0.6485206, 0.501939, 0.39235565, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1352120454]
-position = Vector2(573, 326)
+zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 
 [connection signal="area_entered" from="Interactive_zone" to="." method="_on_interactive_zone_area_entered"]
