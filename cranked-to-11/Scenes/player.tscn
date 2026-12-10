@@ -32,5 +32,9 @@ position = Vector2(573, 343)
 shape = SubResource("RectangleShape2D_fkybt")
 debug_color = Color(0.6485206, 0.501939, 0.39235565, 0.41960785)
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1352120454]
+position = Vector2(573, 326)
+position_smoothing_enabled = true
+
 [connection signal="area_entered" from="Interactive_zone" to="." method="_on_interactive_zone_area_entered"]
 [connection signal="area_exited" from="Interactive_zone" to="." method="_on_interactive_zone_area_exited"]
