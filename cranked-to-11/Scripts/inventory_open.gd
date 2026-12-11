@@ -1,19 +1,18 @@
 extends Control
 
-## Emitted when the highlighted slot changes. `slot` can be empty (no item).
 signal selection_changed(slot_index: int, slot: InventorySlot)
-
-const CELL_SIZE := Vector2(76, 76)
+signal item_consumed(item: ItemData)
+const CELL_SIZE := Vector2(100, 100)
 const ICON_MARGIN := 6
 
 @export var inventory: Inventory
 @export var grid: GridContainer
 
-## Index into inventory.slots of the highlighted slot, or -1 if none.
+
 var selected_index := -1
 
-var _cells: Array[Panel] = []        # one Panel per non-null slot, in grid order
-var _cell_slot: Array[int] = []      # _cells[i] shows inventory.slots[_cell_slot[i]]
+var _cells: Array[Panel] = []        
+var _cell_slot: Array[int] = []      
 var _style_normal: StyleBoxFlat
 var _style_selected: StyleBoxFlat
 var _name_label: Label
@@ -26,7 +25,10 @@ func _ready() -> void:
 	_name_label = Label.new()
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_name_label.position.y -= 80
+	_name_label.position.y -= 250
+	_name_label.position.x -=50
+	grid.position.y += 50
+	grid.position.x+=50
 	add_child(_name_label)
 
 	if inventory:
@@ -151,6 +153,11 @@ func _input(event: InputEvent) -> void:
 		step = -cols
 	elif event.is_action_pressed("move_down", true):
 		step = cols
+	elif event.is_action_pressed("consume", true):
+		get_selected_slot().quantity-=1
+		item_consumed.emit(get_selected_slot().item)
+		_refresh_selection()
+		update_ui()
 	if step != 0:
 		_move_selection(step)
 		get_viewport().set_input_as_handled()

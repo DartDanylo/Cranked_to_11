@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b81p7ufdlxafy"]
+
+[ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://item_data.gd" id="1_2f7cn"]
+[ext_resource type="Texture2D" uid="uid://kftd5hgxsgxu" path="res://Assets/Sprites/Items/images.jpg" id="1_j6wct"]
+
+[resource]
+script = ExtResource("1_2f7cn")
+name = "White powder"
+icon = ExtResource("1_j6wct")
+metadata/_custom_type_script = "uid://bn5fcwa03n6pu"

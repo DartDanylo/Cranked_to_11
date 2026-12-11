@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://bu0ftqdv6r1r7" path="res://Scenes/player.tscn" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://d3abuqnjl5xkv" path="res://Scenes/inventory.tscn" id="4_3dryh"]
+[ext_resource type="Resource" uid="uid://b81p7ufdlxafy" path="res://poroshok.tres" id="5_wowpa"]
+[ext_resource type="AudioStream" uid="uid://d03p8kgboruqf" path="res://Audio/Record (online-voice-recorder.com).mp3" id="6_i6g32"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(99, 129)
@@ -41,7 +43,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BatteryBar" type="ProgressBar" parent="Control/UI/VBoxContainer" unique_id=634482666]
-custom_minimum_size = Vector2(0, 19.49)
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 max_value = 10.0
 step = 1.0
@@ -55,10 +57,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="IntoxicationBar" type="ProgressBar" parent="Control/UI/VBoxContainer" unique_id=49938581]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 max_value = 10.0
 step = 1.0
 value = 10.0
+show_percentage = false
 
 [node name="Label3" type="Label" parent="Control/UI/VBoxContainer" unique_id=321409589]
 layout_mode = 2
@@ -67,10 +71,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SocialBar" type="ProgressBar" parent="Control/UI/VBoxContainer" unique_id=1963606423]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 max_value = 10.0
 step = 1.0
 value = 10.0
+show_percentage = false
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control/UI" unique_id=376413287]
 offset_right = 93.0
@@ -94,10 +100,12 @@ collision_mask = 0
 position = Vector2(478, 287)
 shape = SubResource("RectangleShape2D_drhl0")
 
-[node name="Player" parent="." unique_id=1538702977 instance=ExtResource("3_wrm1d")]
+[node name="Player" parent="." unique_id=1538702977 node_paths=PackedStringArray("audio") instance=ExtResource("3_wrm1d")]
 position = Vector2(113, -22)
 collision_mask = 3
 inventory = ExtResource("4_3dryh")
+audio = NodePath("../AudioStreamPlayer")
+debug_item = ExtResource("5_wowpa")
 
 [node name="Dialogue_zone" type="Area2D" parent="." unique_id=2120428663]
 collision_layer = 4
@@ -106,3 +114,7 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dialogue_zone" unique_id=1887567326]
 position = Vector2(89, 287)
 shape = SubResource("RectangleShape2D_drhl0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=784140311]
+stream = ExtResource("6_i6g32")
+volume_db = 15.509

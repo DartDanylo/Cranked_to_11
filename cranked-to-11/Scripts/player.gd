@@ -3,10 +3,10 @@ extends CharacterBody2D
 const SPEED = 300.0
 
 @export var inventory: PackedScene
-
+@export var audio: AudioStreamPlayer
 var inv: Control
 var inv_open := false
-var item = preload("res://item.tres")
+@export var debug_item: ItemData
 
 # Interaction zones the player is currently standing in, most recent last.
 var zones: Array[Area2D] = []
@@ -21,13 +21,22 @@ func _ready() -> void:
 	var layer = CanvasLayer.new()
 	add_child(layer)
 	layer.add_child(inv)
+	inv.item_consumed.connect(_on_item_consumed)
+
+
+func _on_item_consumed(item: ItemData) -> void:
+	if item.name == "Wine":
+		Global.update_stat("battery", 1)
+		Global.update_stat("social", 1)
+		Global.update_stat("intoxication", 1)
+	if item.name == "White powder":
+		audio.play()	
 
 
 func _physics_process(_delta: float) -> void:
 	if Dialogue.visible:
 		return
 	if inv_open:
-		# The movement keys drive the inventory selection while it is open.
 		velocity = Vector2.ZERO
 		return
 	var direction := Input.get_vector("move_left", "move_right", "move_forward", "move_down")
@@ -52,9 +61,10 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		if not zones.is_empty():
 			interact(current_zone())
-		elif inv_open and OS.is_debug_build():
-			# Debug helper: E with the inventory open adds a test item.
-			inv.inventory.add_item(item, 1)
+		elif inv_open:
+			inv.inventory.add_item(debug_item, 1)
+	elif  event.is_action_pressed("interact") and inv_open:
+		pass
 
 
 func interact(zone_name: String) -> void:
