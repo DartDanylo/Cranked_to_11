@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://bpym5d2a0fb1n"]
 
-[ext_resource type="Script" uid="uid://c3vw8hhn5n646" path="res://inventory.gd" id="1_rswj7"]
-[ext_resource type="Script" uid="uid://d0rrb86ulhb5k" path="res://slot.gd" id="1_s0di8"]
+[ext_resource type="Script" uid="uid://c3vw8hhn5n646" path="res://Scripts/inventory.gd" id="1_rswj7"]
+[ext_resource type="Script" uid="uid://d0rrb86ulhb5k" path="res://Scripts/slot.gd" id="1_s0di8"]
 [ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="3_vgo48"]
 [ext_resource type="Resource" uid="uid://cykg32o0irqj1" path="res://item.tres" id="3_ww4ts"]
-[ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://item_data.gd" id="4_kqrtg"]
+[ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="4_kqrtg"]
 
 [sub_resource type="Resource" id="Resource_ibw1k"]
 script = ExtResource("1_s0di8")

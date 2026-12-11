@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://csclcajk3tfkv"]
 
-[ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://item_data.gd" id="1_gdyhn"]
+[ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="1_gdyhn"]
 [ext_resource type="Texture2D" uid="uid://bj0jrkp5u0vlp" path="res://Assets/Sprites/Items/clear-glass-with-red-wine.png" id="1_wgmtn"]
 
 [resource]
