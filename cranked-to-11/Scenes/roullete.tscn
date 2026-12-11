@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bg0j5u082xwi0"]
 
-[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://scripts/Rullete.gd" id="1_d04dh"]
+[ext_resource type="Script" uid="uid://bwahc2wvhlgx4" path="res://Scripts/Rullete.gd" id="1_d04dh"]
 [ext_resource type="Texture2D" uid="uid://bn20a5aiucdwq" path="res://Assets/Sprites/Minigames/Rullete/Rullete.png" id="1_rfq40"]
 [ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_c3b6i"]
-[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://scripts/cash.gd" id="4_cash1"]
+[ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="4_cash1"]
 
 [sub_resource type="Animation" id="Animation_rfq40"]
 length = 0.001

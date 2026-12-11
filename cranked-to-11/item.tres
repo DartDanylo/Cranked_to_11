@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_howwi")
 icon = ExtResource("1_ibw1k")
+max_stack = 10
 metadata/_custom_type_script = "uid://bn5fcwa03n6pu"
