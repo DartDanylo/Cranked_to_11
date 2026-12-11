@@ -240,19 +240,19 @@ shape = SubResource("CircleShape2D_ju2cq")
 
 [node name="Text" type="RichTextLabel" parent="CanvasLayer" unique_id=2041488513]
 anchors_preset = -1
-anchor_left = 0.47135416
-anchor_top = 0.4753087
-anchor_right = 0.5737847
-anchor_bottom = 0.5756174
-offset_left = -25.0
-offset_top = -15.0000305
-offset_right = -25.0
-offset_bottom = -15.0000305
+anchor_left = 0.453125
+anchor_top = 0.4320988
+anchor_right = 0.5998264
+anchor_bottom = 0.6450618
+offset_left = -28.0
+offset_top = -22.00003
+offset_right = -28.0
+offset_bottom = -22.00003
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.11372549, 0.6313726, 0.08627451, 1)
-theme_override_constants/outline_size = 39
+theme_override_constants/outline_size = 8
 theme_override_fonts/normal_font = ExtResource("3_c3b6i")
-theme_override_font_sizes/normal_font_size = 35
+theme_override_font_sizes/normal_font_size = 30
 text = "22
 "
 horizontal_alignment = 1

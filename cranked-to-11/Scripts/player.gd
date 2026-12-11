@@ -26,6 +26,10 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if Dialogue.visible:
 		return
+	if inv_open:
+		# The movement keys drive the inventory selection while it is open.
+		velocity = Vector2.ZERO
+		return
 	var direction := Input.get_vector("move_left", "move_right", "move_forward", "move_down")
 	velocity = direction * SPEED
 	move_and_slide()

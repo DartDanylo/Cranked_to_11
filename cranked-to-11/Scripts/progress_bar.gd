@@ -9,7 +9,7 @@ func _ready() -> void:
 	update_bar()
 
 
-func update_bar(_stat_name: String = "", _value: int = 0) -> void:
+func update_bar(_stat_name: String = "", _value: int = 0, ) -> void:
 	social_bar.value = Global.social
 	intoxication_bar.value = Global.intoxication
 	battery_bar.value = Global.battery
