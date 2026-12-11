@@ -14,10 +14,12 @@ func update_ui() -> void:
 
 		
 	for slot in inventory.slots:
+		if slot == null:
+			continue
 		var cell := VBoxContainer.new()
 		var icon := TextureRect.new()
 		icon.custom_minimum_size = Vector2(64, 64)
-		icon.texture = slot.item.icon if slot.item else null
+		icon.texture = slot.item.icon if slot.item and slot.quantity > 0 else null
 		cell.add_child(icon)
 				
 		if slot.item and slot.quantity > 1:

@@ -1,13 +1,12 @@
-[gd_scene format=4 uid="uid://cvjhue4jcrbgc"]
+[gd_scene format=3 uid="uid://cvjhue4jcrbgc"]
 
 [ext_resource type="Script" uid="uid://b5aindq8d8pvj" path="res://scripts/progress_bar.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://scripts/cash.gd" id="2_qxrlw"]
 [ext_resource type="PackedScene" uid="uid://bu0ftqdv6r1r7" path="res://Scenes/player.tscn" id="3_wrm1d"]
 [ext_resource type="PackedScene" uid="uid://d3abuqnjl5xkv" path="res://Scenes/inventory.tscn" id="4_3dryh"]
-[ext_resource type="TileSet" uid="uid://c0rl73h3vs1ar" path="res://Assets/Sprites/Tilemap/Tile_set_club.tres" id="5_3dryh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
-size = Vector2(291, 306)
+size = Vector2(99, 129)
 
 [node name="Game" type="Node2D" unique_id=788733651]
 y_sort_enabled = true
@@ -82,7 +81,7 @@ collision_layer = 4
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Casino_zone" unique_id=1465340873]
-position = Vector2(286.5, 354)
+position = Vector2(337, 284)
 shape = SubResource("RectangleShape2D_drhl0")
 
 [node name="Dice_zone" type="Area2D" parent="." unique_id=1165962263]
@@ -90,10 +89,19 @@ collision_layer = 4
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Dice_zone" unique_id=1813252800]
-position = Vector2(870, 354)
+position = Vector2(478, 287)
 shape = SubResource("RectangleShape2D_drhl0")
 
 [node name="Player" parent="." unique_id=1538702977 instance=ExtResource("3_wrm1d")]
-inventory = ExtResource("4_3dryh")
 position = Vector2(113, -22)
 collision_mask = 3
+inventory = ExtResource("4_3dryh")
+
+[node name="Dialogue_zone" type="Area2D" parent="." unique_id=2120428663]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dialogue_zone" unique_id=1887567326]
+position = Vector2(89, 287)
+shape = SubResource("RectangleShape2D_drhl0")
+

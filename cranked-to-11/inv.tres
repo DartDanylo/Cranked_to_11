@@ -65,5 +65,5 @@ metadata/_custom_type_script = "uid://d0rrb86ulhb5k"
 
 [resource]
 script = ExtResource("1_rswj7")
-slots = Array[ExtResource("1_s0di8")]([SubResource("Resource_ibw1k"), SubResource("Resource_hxh8y"), SubResource("Resource_o16tm"), SubResource("Resource_yxepq"), SubResource("Resource_0n8tc"), SubResource("Resource_k5gp2"), SubResource("Resource_kqrtg"), SubResource("Resource_5g3vi")])
+slots = Array[ExtResource("1_s0di8")]([SubResource("Resource_ibw1k"), SubResource("Resource_hxh8y"), SubResource("Resource_o16tm"), SubResource("Resource_yxepq"), SubResource("Resource_0n8tc"), SubResource("Resource_k5gp2"), SubResource("Resource_kqrtg"), SubResource("Resource_5g3vi"), null, null])
 metadata/_custom_type_script = "uid://c3vw8hhn5n646"

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3abuqnjl5xkv"]
 
-[ext_resource type="Script" uid="uid://cwhnl73wvkull" path="res://Scripts/inventory.gd" id="1_wdn4f"]
+[ext_resource type="Script" uid="uid://cwhnl73wvkull" path="res://scripts/inventory.gd" id="1_wdn4f"]
 [ext_resource type="Resource" uid="uid://bpym5d2a0fb1n" path="res://inv.tres" id="2_k5gp2"]
 
 [node name="Inventory" type="Control" unique_id=1187725806 node_paths=PackedStringArray("grid")]

@@ -28,13 +28,9 @@ func _on_button_pressed() -> void:
 	if Global.cash < bet:
 		text.text = "No money"
 		return
-	if option_button.selected == -1:
-		text.text = "Pick colour"
-		return
 
 	is_spinning = true
 	roll_color = ""
-	bet_color = option_button.get_item_text(option_button.selected)
 	Global.update_stat("cash", -bet)
 
 	var anim := spin_anim.get_animation("spin")
@@ -64,3 +60,15 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 			Global.update_stat("cash", bet * 23)
 		else:
 			Global.update_stat("cash", bet * 2)
+
+
+func _on_button_green_pressed() -> void:
+	bet_color = "Green"
+
+
+func _on_button_black_pressed() -> void:
+	bet_color = "Black"
+
+
+func _on_button_red_pressed() -> void:
+	bet_color = "Red"

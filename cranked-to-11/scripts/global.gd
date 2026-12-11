@@ -6,6 +6,7 @@ var social: int = 5
 var battery: int = 5
 var intoxication: int = 0
 var cash: int = 3
+var player_position = null
 
 const MAX_STAT := 10
 
