@@ -301,7 +301,7 @@ shape = SubResource("RectangleShape2D_fkybt")
 debug_color = Color(0.6485206, 0.501939, 0.39235565, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1352120454]
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=865510524]

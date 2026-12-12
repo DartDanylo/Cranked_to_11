@@ -2,8 +2,8 @@ extends CanvasLayer
 
 
 @onready var text: RichTextLabel = $Text
-@onready var player_dice: Sprite2D = $PlayerDice
-@onready var opponent_dice: Sprite2D = $HouseDice
+@onready var player_dice: Sprite2D = $You/PlayerDice
+@onready var opponent_dice: Sprite2D = $House/HouseDice
 @onready var line_edit: LineEdit = $LineEdit
 
 

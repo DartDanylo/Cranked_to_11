@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bwh2jhsb5wyuj"]
+
+[ext_resource type="Shader" uid="uid://cyonw547o7uqi" path="res://Assets/Shaders/roullete.gdshader" id="1_ipv5w"]
+[ext_resource type="Texture2D" uid="uid://bsjqgtdqtodh8" path="res://Assets/Sprites/Minigames/Chips.png" id="2_wfh4c"]
+[ext_resource type="Script" uid="uid://dwfvnk6habhsk" path="res://Scripts/chips.gd" id="3_q0oxk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vhvab"]
+shader = ExtResource("1_ipv5w")
+shader_parameter/rotation_x = 0.0
+shader_parameter/perspective = 0.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxcm6"]
+size = Vector2(19, 5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5xvlh"]
+radius = 11.0
+
+[node name="Node2D" type="Node2D" unique_id=1615190118]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=658412842]
+collision_layer = 4
+collision_mask = 5
+
+[node name="Chips" type="Sprite2D" parent="RigidBody2D" unique_id=1699943986]
+material = SubResource("ShaderMaterial_vhvab")
+position = Vector2(67, 24)
+texture = ExtResource("2_wfh4c")
+hframes = 6
+script = ExtResource("3_q0oxk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=586364840]
+position = Vector2(67, 30.5)
+shape = SubResource("RectangleShape2D_nxcm6")
+
+[node name="Area2D" type="Area2D" parent="RigidBody2D" unique_id=60402169]
+position = Vector2(67, 25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/Area2D" unique_id=1103866711]
+shape = SubResource("CircleShape2D_5xvlh")
+
+[connection signal="area_shape_entered" from="RigidBody2D/Area2D" to="RigidBody2D/Chips" method="_on_area_2d_area_shape_entered"]
+[connection signal="body_shape_entered" from="RigidBody2D/Area2D" to="RigidBody2D/Chips" method="_on_area_2d_body_shape_entered"]

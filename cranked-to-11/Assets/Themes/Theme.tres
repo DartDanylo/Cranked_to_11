@@ -1,0 +1,39 @@
+[gd_resource type="Theme" format=3 uid="uid://b1s7wh7nhqry6"]
+
+[ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="1_euems"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sam2y"]
+bg_color = Color(0.65720755, 0.20492381, 0.13866514, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.29746917, 0.05991604, 0.041887686, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_euems"]
+bg_color = Color(0.5568628, 0.14509805, 0.11372549, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.14901961, 0.07450981, 0.07450981, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukl5b"]
+bg_color = Color(0.47023875, 0.11416922, 0.09003841, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.14871344, 0.016979098, 0.011274099, 1)
+border_blend = true
+
+[resource]
+Button/colors/font_color = Color(0.37592041, 0.80852604, 0.99999994, 1)
+Button/fonts/font = ExtResource("1_euems")
+Button/styles/hover = SubResource("StyleBoxFlat_sam2y")
+Button/styles/normal = SubResource("StyleBoxFlat_euems")
+Button/styles/pressed = SubResource("StyleBoxFlat_ukl5b")
+Label/colors/font_color = Color(0.3529412, 0.73333335, 0.90588236, 1)
+Label/fonts/font = ExtResource("1_euems")

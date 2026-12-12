@@ -2,10 +2,12 @@ extends Node
 
 signal stat_changed(stat_name: String, value: int)
 
+var chip_type = 0
+
 var social: int = 5
 var battery: int = 5
 var intoxication: int = 0
-var cash: int = 3
+var cash: int = 100
 var player_position = null
 
 const MAX_STAT := 10
