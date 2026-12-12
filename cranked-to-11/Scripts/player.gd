@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED = 150.0
 
 @export var inventory: PackedScene
 @export var audio: AudioStreamPlayer
@@ -8,7 +8,7 @@ var inv: Control
 var inv_open := false
 @export var debug_item: ItemData
 
-# Interaction zones the player is currently standing in, most recent last.
+
 var zones: Array[Area2D] = []
 
 
