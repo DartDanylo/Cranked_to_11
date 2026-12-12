@@ -120,7 +120,7 @@ shape = SubResource("RectangleShape2D_drhl0")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=784140311]
 stream = ExtResource("6_i6g32")
-volume_db = 15.509
+volume_db = 0.079
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=141282329]
 z_index = -2

@@ -22,6 +22,47 @@ func _ready() -> void:
 	add_child(layer)
 	layer.add_child(inv)
 	inv.item_consumed.connect(_on_item_consumed)
+	get_viewport().size_changed.connect(_lock_camera_to_room)
+	_lock_camera_to_room.call_deferred()
+
+
+## Bounds of every TileMapLayer in the current scene, in global coordinates.
+func _room_rect() -> Rect2:
+	var room := Rect2()
+	var scene := get_tree().current_scene
+	if scene == null:
+		return room
+	for layer: TileMapLayer in scene.find_children("*", "TileMapLayer", true, false):
+		var used := layer.get_used_rect()
+		if used.size == Vector2i.ZERO or layer.tile_set == null:
+			continue
+		var half_tile := Vector2(layer.tile_set.tile_size) / 2.0
+		var top_left := layer.to_global(layer.map_to_local(used.position) - half_tile)
+		var bottom_right := layer.to_global(layer.map_to_local(used.end - Vector2i.ONE) + half_tile)
+		var rect := Rect2(top_left, bottom_right - top_left).abs()
+		room = rect if room.size == Vector2.ZERO else room.merge(rect)
+	return room
+
+
+## Stops the camera at the room's edges. If the room is smaller than the view
+## on an axis, the room is centred on that axis instead.
+func _lock_camera_to_room() -> void:
+	var camera: Camera2D = $Camera2D
+	var room := _room_rect()
+	if room.size == Vector2.ZERO:
+		return
+	var view := get_viewport_rect().size / camera.zoom
+	var limits := room
+	if room.size.x < view.x:
+		limits = limits.grow_individual((view.x - room.size.x) / 2.0, 0, (view.x - room.size.x) / 2.0, 0)
+	if room.size.y < view.y:
+		limits = limits.grow_individual(0, (view.y - room.size.y) / 2.0, 0, (view.y - room.size.y) / 2.0)
+	camera.limit_left = floori(limits.position.x)
+	camera.limit_top = floori(limits.position.y)
+	camera.limit_right = ceili(limits.end.x)
+	camera.limit_bottom = ceili(limits.end.y)
+	camera.limit_smoothed = camera.position_smoothing_enabled
+	camera.reset_smoothing()
 
 
 func _on_item_consumed(item: ItemData) -> void:
