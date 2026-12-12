@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://b81p7ufdlxafy" path="res://poroshok.tres" id="5_wowpa"]
 [ext_resource type="AudioStream" uid="uid://d03p8kgboruqf" path="res://Audio/Record (online-voice-recorder.com).mp3" id="6_i6g32"]
 [ext_resource type="TileSet" uid="uid://c0rl73h3vs1ar" path="res://Assets/Sprites/Tilemap/Tile_set_club.tres" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://bm7vkhummh46w" path="res://Scenes/doors.tscn" id="8_v158k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(78, 70)
@@ -168,3 +169,6 @@ color = Color(0.8209356, 0.4123044, 0.86437255, 1)
 energy = 1.5
 texture = SubResource("GradientTexture2D_nxcm6")
 texture_scale = 0.76
+
+[node name="Doors" parent="." unique_id=622381818 instance=ExtResource("8_v158k")]
+position = Vector2(224, 32)

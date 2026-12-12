@@ -280,8 +280,9 @@ _data = {
 &"Walk_Side": SubResource("Animation_vgqql")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1538702977]
+[node name="Player" type="CharacterBody2D" unique_id=1538702977 groups=["Player"]]
 y_sort_enabled = true
+collision_mask = 9
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293979435]
