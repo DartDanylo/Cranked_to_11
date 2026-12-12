@@ -37,7 +37,7 @@ func _on_button_pressed() -> void:
 
 	var anim := spin_anim.get_animation("spin")
 	anim.track_set_key_value(0, 0, spin_anim.get_parent().rotation)
-	anim.track_set_key_value(0, 1, spin_anim.get_parent().rotation + randf_range(30, 50))
+	anim.track_set_key_value(0, 1, spin_anim.get_parent().rotation + 30)
 	spin_anim.play("spin")
 
 
@@ -64,6 +64,9 @@ func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 		text.text = "%s - you win $%d" % [number, winnings]
 	else:
 		text.text = "%s - you lose" % number
+	bet = 0
+	for child in chips_spawner.get_children():
+		child.queue_free()
 
 
 func _select_color(color: String) -> void:
