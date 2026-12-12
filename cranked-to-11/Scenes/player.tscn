@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dpqiyytjwfxi6" path="res://Assets/Sprites/Characters/PLayer/Player.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
-size = Vector2(14.09375, 13.59375)
+size = Vector2(12, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
-size = Vector2(11, 4)
+size = Vector2(16, 18)
 
 [sub_resource type="Animation" id="Animation_cvnsp"]
 resource_name = "Idle_front"
@@ -285,7 +285,6 @@ y_sort_enabled = true
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293979435]
-position = Vector2(0.046875, -5.203125)
 shape = SubResource("RectangleShape2D_vgqql")
 
 [node name="Interactive_zone" type="Area2D" parent="." unique_id=1625624472]
@@ -296,7 +295,7 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactive_zone" unique_id=932705610]
 modulate = Color(1, 1, 0.5176471, 1)
 self_modulate = Color(0.9849667, 0.9658645, 0.97604936, 1)
-position = Vector2(0.5, 5)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_fkybt")
 debug_color = Color(0.6485206, 0.501939, 0.39235565, 0.41960785)
 
