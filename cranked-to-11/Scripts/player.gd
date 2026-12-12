@@ -4,12 +4,18 @@ const SPEED = 150.0
 
 @export var inventory: PackedScene
 @export var audio: AudioStreamPlayer
+
+var dir : Vector2 = Vector2.ZERO
 var inv: Control
 var inv_open := false
+
 @export var debug_item: ItemData
 
 
 var zones: Array[Area2D] = []
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var anim: AnimationPlayer = $Sprite2D/Player_anim
 
 
 func _ready() -> void:
@@ -80,9 +86,10 @@ func _physics_process(_delta: float) -> void:
 	if inv_open:
 		velocity = Vector2.ZERO
 		return
-	var direction := Input.get_vector("move_left", "move_right", "move_forward", "move_down")
-	velocity = direction * SPEED
+	dir = Input.get_vector("move_left", "move_right", "move_forward", "move_down")
+	velocity = dir * SPEED
 	move_and_slide()
+	update_animation()
 
 
 func toggle_inventory() -> void:
@@ -121,6 +128,24 @@ func interact(zone_name: String) -> void:
 			Dialogue.ask("Test question?", ["yes", "no", "fuck off"])
 			var answer = await Dialogue.choice_made
 			print("Dialogue answer: ", answer)
+
+func update_animation():
+	match dir:
+		Vector2(0,0):
+			anim.play("Idle_front")
+		Vector2(1,0):
+			anim.play("Walk_Side")
+			sprite.flip_h = false
+		Vector2(-1,0):
+			anim.play("Walk_Side")
+			sprite.flip_h = true
+		Vector2(0,1):
+			anim.play("Walk_Front")
+			sprite.flip_h = true
+		Vector2(0,-1):
+			anim.play("Walk_Back")
+			sprite.flip_h = true
+
 
 
 func _on_interactive_zone_area_entered(area: Area2D) -> void:

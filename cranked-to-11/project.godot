@@ -29,6 +29,7 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://Assets/Sprites/": "red",
+"res://Assets/Sprites/Characters/": "blue",
 "res://Assets/Sprites/Minigames/": "pink",
 "res://Assets/Sprites/Minigames/Dice/": "gray",
 "res://Assets/Sprites/Minigames/Rullete/": "red",
