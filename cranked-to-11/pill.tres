@@ -1,14 +1,12 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dg4ruaxgtp3ro"]
 
 [ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="2_26uow"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8wdix"]
-load_path = "res://.godot/imported/white-pill-medicine-tablet-scored-round-pharmacy-healthcare-png.png-e02ecf0e94885f6b93b8cb50c97bfb94.ctex"
+[ext_resource type="Texture2D" uid="uid://utddn4c5ypo" path="res://Assets/Sprites/Items/Pill.png" id="icon_tex"]
 
 [resource]
 script = ExtResource("2_26uow")
 name = "Mysterious Pill"
-icon = SubResource("CompressedTexture2D_8wdix")
+icon = ExtResource("icon_tex")
 max_stack = 5
 battery = 2
 social = 1

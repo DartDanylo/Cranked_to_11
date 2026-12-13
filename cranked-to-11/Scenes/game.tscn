@@ -40,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://doggss264pskm" path="res://Assets/Sprites/Social_Status3.png" id="39_status"]
 [ext_resource type="Texture2D" uid="uid://ct4mrwbdtqqpk" path="res://Assets/Sprites/Characters/Halucination_monster.png" id="40_monster"]
 [ext_resource type="Texture2D" uid="uid://datanxbg6va6r" path="res://Assets/Sprites/Characters/Shady_guy.png" id="41_shady"]
+[ext_resource type="Texture2D" uid="uid://ubchspsa7gdw" path="res://Assets/Sprites/Characters/DJ.png" id="42_dj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(78, 70)
@@ -379,11 +380,10 @@ texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
 [node name="DJ" type="Sprite2D" parent="." unique_id=203481544]
-modulate = Color(0.8, 0.5, 1, 1)
 position = Vector2(-80, -78)
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("16_crou")
-offset = Vector2(0, -64)
+texture = ExtResource("42_dj")
+offset = Vector2(0, -10)
+hframes = 2
 
 [node name="Crowd" type="Node2D" parent="." unique_id=1875563717]
 y_sort_enabled = true
