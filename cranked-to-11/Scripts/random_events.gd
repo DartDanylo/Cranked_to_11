@@ -45,7 +45,6 @@ func _events() -> Array:
 		{"run": old_friend, "when": Global.social >= 7},
 		{"run": too_drunk, "when": Global.intoxication >= 7},
 		{"run": raver_pill, "when": Global.hour >= 1 and not Global.flags.get("raver")},
-		{"run": lost_wallet, "when": not Global.inventory.has_item(Global.ID) and not Global.flags.get("wallet")},
 		# hallucinations
 		{"run": talking_wall, "when": Global.is_high()},
 		{"run": giant_moth, "when": Global.is_high()},
@@ -214,22 +213,6 @@ func raver_pill() -> void:
 		2:
 			Global.update_stat("social", -1)
 			await Dialogue.start(["they look at you like you're a cop"])
-
-
-func lost_wallet() -> void:
-	Global.flags.wallet = true
-	await Dialogue.start(["you found a wallet on the floor,  theres an id inside"])
-	var answer = await Dialogue.ask("what do you do with it?", ["*keep the ID*", "*hand it to the bartender*", "*leave it*"])
-	match answer:
-		0:
-			Global.inventory.add_item(Global.ID)
-			await Dialogue.start(["recognizable picture..."])
-		1:
-			Global.update_stat("social", 2)
-			Global.update_stat("cash", 2)
-			await Dialogue.start(["aw man thats my friend, thanks"])
-		2:
-			pass
 
 
 func talking_wall() -> void:

@@ -1,15 +1,13 @@
 extends CanvasLayer
 
-# Big floating text every time a stat changes ("+2 SOCIAL", "-$5").
-# This is an autoload, so it works everywhere: in the club AND in the minigames.
 
 var names = {"social": "SOCIAL", "battery": "SOCIAL BATTERY", "intoxication": "INTOXICATION", "cash": "$"}
-var last_values = {} # what each stat was before, so we know how much it changed
-var popups = [] # popups on screen right now, new ones go underneath them
+var last_values = {} 
+var popups = [] 
 
 
 func _ready() -> void:
-	layer = 9 # above the game, below the dialogue box
+	layer = 9 
 	remember_values()
 	Global.stat_changed.connect(_on_stat_changed)
 	Global.new_night.connect(remember_values)
@@ -34,7 +32,7 @@ func _on_stat_changed(stat: String, value: int) -> void:
 func show_popup(stat: String, change: int) -> void:
 	var label = Label.new()
 
-	# the text, like "+2 SOCIAL" or "-$5"
+	
 	if stat == "cash":
 		if change > 0:
 			label.text = "+$" + str(change)
@@ -45,14 +43,14 @@ func show_popup(stat: String, change: int) -> void:
 	else:
 		label.text = str(change) + " " + names[stat]
 
-	# big changes are BIG
+	
 	if abs(change) >= 3:
 		label.text += "!!!"
 		label.add_theme_font_size_override("font_size", 44)
 	else:
 		label.add_theme_font_size_override("font_size", 26)
 
-	# green when it goes up, red when it goes down
+	
 	if change > 0:
 		label.modulate = Color(0.4, 1.0, 0.5)
 	else:
@@ -67,7 +65,7 @@ func show_popup(stat: String, change: int) -> void:
 	add_child(label)
 	popups.append(label)
 
-	# float up, fade out, then delete it
+	
 	var tween = create_tween()
 	tween.set_parallel()
 	tween.tween_property(label, "position:y", label.position.y - 40, 1.8)
