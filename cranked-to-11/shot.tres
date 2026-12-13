@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://crliv2hqpb7yd"]
 
 [ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="1_gdyhn"]
 [ext_resource type="Texture2D" uid="uid://bj0jrkp5u0vlp" path="res://Assets/Sprites/Items/clear-glass-with-red-wine.png" id="1_wgmtn"]
@@ -9,8 +9,7 @@ name = "Shot"
 icon = ExtResource("1_wgmtn")
 max_stack = 5
 battery = 1
-intoxication = 1
+intoxication = 2
 high_time = 10.0
-high_strength = 0.35
 spin = 0.3
 metadata/_custom_type_script = "uid://bn5fcwa03n6pu"

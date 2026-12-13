@@ -6,7 +6,7 @@ signal new_night
 const FULL := 10
 const MAX_STAT := 11 
 const DAWN := 6
-const SECONDS_PER_HOUR := 20.0
+const SECONDS_PER_HOUR := 40.0
 const DRAIN_SECONDS := 20.0
 const WINE := preload("res://wine.tres")
 const SHOT := preload("res://shot.tres")
@@ -77,9 +77,7 @@ func _process(delta: float) -> void:
 	if _hour_time >= SECONDS_PER_HOUR:
 		_hour_time -= SECONDS_PER_HOUR
 		update_stat("hour", 1)
-		if intoxication > 0: # 
-			update_stat("intoxication", -1)
-		update_stat("social", -1) 
+		update_stat("social", -1)
 
 	_drain_time += delta
 	if _drain_time >= DRAIN_SECONDS:
@@ -168,13 +166,14 @@ func is_high() -> bool:
 
 
 func weird_text(line: String) -> String:
-	if trip < 0.3:
+	var drunk := drunkness()
+	if drunk < 0.3:
 		return line
 	var words := line.split(" ")
 	for i in words.size():
-		if randf() < trip * 0.25:
+		if randf() < drunk * 0.25:
 			words[i] = WEIRD_WORDS.pick_random()
-		elif randf() < trip * 0.5:
+		elif randf() < drunk * 0.5:
 			words[i] = _wobbly_case(words[i])
 	return " ".join(words)
 

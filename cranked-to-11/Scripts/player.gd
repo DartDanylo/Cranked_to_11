@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 150.0
+const SPEED = 70.0
 const ZOOM := 2.0
 
 @export var inventory: PackedScene
