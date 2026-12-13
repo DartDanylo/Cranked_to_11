@@ -139,6 +139,7 @@ func _show_trip() -> void:
 	
 	var drunk := float(Global.intoxication) / 11.0
 	var level := maxf(trip, drunk * 0.45)
+	$Effects.visible = level > 0.01 and not OS.has_feature("web")
 	screen_fx.set_shader_parameter("warp_intensity", level * 0.06)
 	screen_fx.set_shader_parameter("time_scale", 1.0 + level * 2.0)
 	sprite_fx.set_shader_parameter("strength", level * 3.0)
