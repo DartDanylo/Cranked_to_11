@@ -2,6 +2,9 @@ extends Area2D
 
 
 func interact(_player) -> void:
+	if Global.hour >= 1 and not Global.flags.get("free_shots"):
+		await _free_shots()
+		return
 	await Dialogue.start([_greeting()])
 	if not Global.flags.get("showed_id"):
 		if not await _id_check():
@@ -108,3 +111,22 @@ func _shop() -> void:
 			await Dialogue.start(["surprised anybody asked", "pretty awful"])
 		"leave":
 			await Dialogue.start(["bye"])
+
+
+func _free_shots() -> void:
+	Global.flags.free_shots = true
+	var answer = await Dialogue.ask("*FREE SHOTS EVERYBODY*", ["*take one*", "*take two*", "*pass*"])
+	match answer:
+		0:
+			Global.update_stat("intoxication", 1)
+			Global.update_stat("battery", 1)
+			Global.start_high(Global.SHOT)
+			await Dialogue.start(["nice one"])
+		1:
+			Global.update_stat("intoxication", 2)
+			Global.update_stat("battery", 2)
+			Global.update_stat("social", 1)
+			Global.start_high(Global.SHOT)
+			await Dialogue.start(["YEAHHHHH"])
+		2:
+			await Dialogue.start(["*borinnggg*"])

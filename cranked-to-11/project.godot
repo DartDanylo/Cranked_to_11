@@ -23,7 +23,7 @@ Popups="*res://Scripts/popups.gd"
 
 [display]
 
-window/size/viewport_width=507
+window/size/viewport_width=640
 window/size/viewport_height=320
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"

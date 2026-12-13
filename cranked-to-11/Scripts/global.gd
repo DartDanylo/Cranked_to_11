@@ -97,8 +97,10 @@ func _process(delta: float) -> void:
 	trip = 0.0
 	if high_item:
 		high_left -= delta
-		trip = high_item.high_strength * maxf(high_left, 0.0) / high_total
-		if high_left <= 0.0: 
+		trip = minf(high_item.high_strength * maxf(high_left, 0.0) / high_total, 1.0)
+		if high_left <= 0.0:
+			if high_item.crash_battery > 0 or high_item.crash_social > 0:
+				Dialogue.start(["*the %s wears off*" % high_item.name.to_lower()])
 			update_stat("battery", -high_item.crash_battery)
 			update_stat("social", -high_item.crash_social)
 			high_item = null
@@ -154,6 +156,9 @@ func update_stat(stat: String, amount: int) -> void:
 
 
 func start_high(item: ItemData) -> void:
+	if high_item and high_item.high_strength >= item.high_strength:
+		high_left += item.high_time
+		return
 	high_item = item
 	high_total = item.high_time
 	high_left = high_total

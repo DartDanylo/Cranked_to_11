@@ -35,10 +35,13 @@ func _next_delay() -> float:
 func _events() -> Array:
 	var has_wine: bool = Global.inventory.has_item(Global.WINE)
 	var has_powder: bool = Global.inventory.has_item(Global.POWDER)
+	var at_bar := false
+	for zone in player.zones:
+		if zone.name == "Bar_zone":
+			at_bar = true
 	return [
-		{"run": spilled_drink, "when": true},
+		{"run": spilled_drink, "when": at_bar or Global.dancing},
 		{"run": your_song, "when": true},
-		{"run": free_shots, "when": Global.hour >= 1},
 		{"run": stranger_wants_wine, "when": has_wine},
 		{"run": loan_shark, "when": Global.debt > 0},
 		{"run": cops, "when": has_powder},
@@ -60,6 +63,8 @@ func _on_timer_timeout() -> void:
 	for event in _events():
 		if event.when:
 			possible.append(event)
+	if possible.is_empty():
+		return
 	possible.pick_random().run.call()
 
 
@@ -94,24 +99,6 @@ func your_song() -> void:
 				await Dialogue.start(["*you lowk bust out the nicest moves*"])
 		1:
 			await Dialogue.start(["*you watch everyone else have fun*"])
-
-
-func free_shots() -> void:
-	var answer = await Dialogue.ask("*FREE SHOTS EVERYBODY*", ["*take one*", "*take two*", "*pass*"])
-	match answer:
-		0:
-			Global.update_stat("intoxication", 1)
-			Global.update_stat("battery", 1)
-			Global.start_high(Global.SHOT) # shots hit like a mini high
-			await Dialogue.start(["nice one"])
-		1:
-			Global.update_stat("intoxication", 2)
-			Global.update_stat("battery", 2)
-			Global.update_stat("social", 1)
-			Global.start_high(Global.SHOT)
-			await Dialogue.start(["YEAHHHHH"])
-		2:
-			await Dialogue.start(["*borinnggg*"])
 
 
 func stranger_wants_wine() -> void:

@@ -1,25 +1,45 @@
 extends Area2D
 
-const SPOTS = [Vector2(-25, -30), Vector2(20, -60), Vector2(40, 20), Vector2(90, 40), Vector2(-105, 50), Vector2(-60, 90), Vector2(60, 100)]
+const ENTRANCES = [Vector2(-140, -85), Vector2(-140, 120), Vector2(130, 120), Vector2(130, -35)]
 
-var home: Vector2
-var target: Vector2
+var player
+var wait := randf_range(20, 50)
+var leaving := false
+var exit: Vector2
 
 
 func _ready() -> void:
 	if Global.flags.get("old_friend"):
 		queue_free()
-	position = SPOTS.pick_random()
-	home = position
-	target = position
+		return
+	player = get_tree().get_first_node_in_group("Player")
+	hide()
 
 
 func _process(delta: float) -> void:
 	if Dialogue.visible:
 		return
-	position = position.move_toward(target, 20 * delta)
-	if position == target and randf() < delta:
-		target = home + Vector2(randf_range(-40, 40), randf_range(-30, 30))
+	if wait > 0:
+		wait -= delta
+		return
+	if not visible:
+		if player.position.x > 215:
+			return
+		exit = ENTRANCES[0]
+		for spot in ENTRANCES:
+			if spot.distance_to(player.position) > exit.distance_to(player.position):
+				exit = spot
+		position = exit
+		show()
+	if leaving:
+		position = position.move_toward(exit, 40 * delta)
+		if position == exit:
+			queue_free()
+		return
+	position = position.move_toward(player.position, 40 * delta)
+	if position.distance_to(player.position) < 16:
+		leaving = true
+		interact(player)
 
 
 func interact(_player) -> void:
@@ -34,5 +54,3 @@ func interact(_player) -> void:
 		1:
 			Global.update_stat("cash", 4)
 			await Dialogue.start(["they slip you $4"])
-	hide()
-	$CollisionShape2D.set_deferred("disabled", true)

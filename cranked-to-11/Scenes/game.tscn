@@ -301,6 +301,7 @@ script = ExtResource("19_friend")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OldFriend"]
 position = Vector2(0, -8)
+disabled = true
 shape = SubResource("RectangleShape2D_raver")
 
 [node name="Sprite2D" type="Sprite2D" parent="OldFriend"]
