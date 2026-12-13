@@ -10,6 +10,14 @@ var wanted := ""
 var hits := 0
 
 
+func _ready() -> void:
+	$Music.play(Global.music_time)
+
+
+func _exit_tree() -> void:
+	Global.music_time = $Music.get_playback_position()
+
+
 func _process(_delta: float) -> void:
 	sign_label.text = "DANCE FLOOR\n*dancing*" if Global.dancing else "DANCE FLOOR"
 

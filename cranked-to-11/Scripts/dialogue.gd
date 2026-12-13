@@ -37,7 +37,8 @@ func next_line() -> void:
 		hide()
 		finished.emit()
 	else:
-		label.text = Global.weird_text(lines.pop_front()) # tripping: words go weird
+		var line = lines.pop_front()
+		label.text = line if line.begins_with("ENDING") else Global.weird_text(line)
 
 
 
