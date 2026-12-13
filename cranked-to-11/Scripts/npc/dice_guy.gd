@@ -56,7 +56,6 @@ func interact(_player) -> void:
 		_:
 			Global.update_stat("cash", -Global.debt)
 			Global.update_stat("debt", -Global.debt)
-			Global.update_stat("social", 1)
 			await Dialogue.start(["Aw MaN You PayEd me Back?", "NoBOdy doEs this..."])
 
 

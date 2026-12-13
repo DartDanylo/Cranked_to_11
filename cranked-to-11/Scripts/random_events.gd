@@ -8,6 +8,10 @@ const MAX_DELAY := 30.0
 
 var _timer := Timer.new()
 
+@onready var dance_floor = $"../Dance_zone"
+@onready var cop = $"../Cop"
+@onready var loan_shark_guy = $"../LoanShark"
+
 
 func _ready() -> void:
 	_timer.one_shot = true
@@ -43,8 +47,8 @@ func _events() -> Array:
 		{"run": spilled_drink, "when": at_bar or Global.dancing},
 		{"run": your_song, "when": true},
 		{"run": stranger_wants_wine, "when": has_wine},
-		{"run": loan_shark, "when": Global.debt > 0},
-		{"run": cops, "when": has_powder},
+		{"run": loan_shark, "when": Global.debt > 0 and not loan_shark_guy.visible},
+		{"run": cops, "when": has_powder and not cop.visible},
 		{"run": too_drunk, "when": Global.intoxication >= 7},
 		# hallucinations
 		{"run": talking_wall, "when": Global.is_high()},
@@ -55,7 +59,7 @@ func _events() -> Array:
 
 
 func _on_timer_timeout() -> void:
-	if Dialogue.visible or player.ended or player.inv_open:
+	if Dialogue.visible or player.ended or player.inv_open or dance_floor.busy:
 		_timer.start(3.0)
 		return
 	_timer.start(_next_delay())
@@ -91,12 +95,13 @@ func your_song() -> void:
 	match answer:
 		0:
 			Global.update_stat("battery", -1)
-			if randf() < Global.drunkness():
-				Global.update_stat("social", -1)
-				await Dialogue.start(["*you fall in front of everybody*"])
-			else:
+			var hits = await dance_floor.dance(8, 0.6)
+			if hits >= 6:
 				Global.update_stat("social", 2)
-				await Dialogue.start(["*you lowk bust out the nicest moves*"])
+				await Dialogue.start(["%d/8 - *you lowk bust out the nicest moves*" % hits])
+			else:
+				Global.update_stat("social", -1)
+				await Dialogue.start(["%d/8 - *you fall in front of everybody*" % hits])
 		1:
 			await Dialogue.start(["*you watch everyone else have fun*"])
 
@@ -114,52 +119,12 @@ func stranger_wants_wine() -> void:
 
 
 func loan_shark() -> void:
-	var options := ["i don't have it", "*run*"]
-	if Global.cash >= Global.debt:
-		options.push_front("*pay $%d*" % Global.debt)
-	var answer = await Dialogue.pick("the dice guy finds you, he wants his $%d back" % Global.debt, options)
-	match answer:
-		"i don't have it":
-			Global.update_stat("battery", -2)
-			await Dialogue.start(["youre gonna remember this"])
-		"*run*":
-			if randf() < 0.5:
-				Global.update_stat("battery", -1)
-				await Dialogue.start(["*you get away*"])
-			else:
-				player.end_night("THE DICE GUY'S INTERN", ["yOu'Re TOo sLoW", "now you're his work slave. forever"])
-		_: # paid
-			Global.update_stat("cash", -Global.debt)
-			Global.update_stat("debt", -Global.debt)
-			await Dialogue.start(["*pleasure doing business*"])
+	loan_shark_guy.arrive()
 
 
 func cops() -> void:
 	await Dialogue.start(["police walk in and start checking people"])
-	var answer = await Dialogue.ask("they're getting closer", ["*flush it*", "*hide it*", "*act natural*"])
-	match answer:
-		0:
-			while Global.inventory.remove_item(Global.POWDER):
-				pass
-			await Dialogue.start(["goodbye powder"])
-		1: 
-			if randf() < 0.6 - Global.drunkness() * 0.4:
-				Global.update_stat("battery", 1)
-				await Dialogue.start(["they walk right past you"])
-			else:
-				while Global.inventory.remove_item(Global.POWDER):
-					pass
-				Global.update_stat("cash", -Global.cash)
-				Global.update_stat("social", -2)
-				await Dialogue.start(["what do we got here...", "oh yeah were also taking money as a punishment"])
-		2: 
-			if randf() < 0.6 - Global.drunkness() * 0.4:
-				Global.update_stat("social", 2)
-				await Dialogue.start(["*you're acting REAL natural"])
-			else:
-				player.end_night("ARRESTED", ["they smelled your breath", "back of the police car"])
-
-
+	cop.arrive()
 
 
 func too_drunk() -> void:
