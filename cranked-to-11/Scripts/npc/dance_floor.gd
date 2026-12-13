@@ -1,9 +1,14 @@
 extends Area2D
 
-const MOVES = {"move_left": "LEFT", "move_right": "RIGHT", "move_forward": "UP", "move_down": "DOWN"}
+const MOVES = {"move_left": 270, "move_right": 90, "move_forward": 0, "move_down": 180}
+const ARROWS = {
+	"move_left": preload("res://Assets/Sprites/Arrows/arrow_left.png"),
+	"move_right": preload("res://Assets/Sprites/Arrows/arrow_right.png"),
+	"move_forward": preload("res://Assets/Sprites/Arrows/arrow_up.png"),
+	"move_down": preload("res://Assets/Sprites/Arrows/arrow_down.png"),
+}
 
-@onready var sign_label: Label = $Label
-@onready var move_label: Label = $Moves/Label
+@onready var arrow: Sprite2D = $Moves/Arrow
 
 var busy := false
 var wanted := ""
@@ -16,10 +21,6 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Global.music_time = $Music.get_playback_position()
-
-
-func _process(_delta: float) -> void:
-	sign_label.text = "DANCE FLOOR\n*dancing*" if Global.dancing else "DANCE FLOOR"
 
 
 func interact(_player) -> void:
@@ -63,8 +64,9 @@ func dance(moves: int, time: float) -> int:
 	$Moves.show()
 	for i in moves:
 		wanted = MOVES.keys().pick_random()
-		move_label.text = MOVES[wanted]
-		move_label.modulate = Color.WHITE
+		arrow.texture = ARROWS[wanted]
+		arrow.rotation_degrees = MOVES[wanted]
+		arrow.modulate = Color.WHITE
 		await get_tree().create_timer(time * (1.0 - Global.drunkness() * 0.4)).timeout
 	wanted = ""
 	$Moves.hide()
@@ -78,5 +80,5 @@ func _input(event: InputEvent) -> void:
 		if wanted != "" and event.is_action_pressed(action):
 			if action == wanted:
 				hits += 1
-			move_label.modulate = Color.GREEN if action == wanted else Color.RED
+			arrow.modulate = Color(2, 2, 2) if action == wanted else Color(0.3, 0.3, 0.3)
 			wanted = ""
