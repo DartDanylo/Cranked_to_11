@@ -171,7 +171,7 @@ func start_high(item: ItemData) -> void:
 
 
 func is_high() -> bool:
-	return trip >= 0.7
+	return high_item != null and high_item.high_strength >= 0.7
 
 
 

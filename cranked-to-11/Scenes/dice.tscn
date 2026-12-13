@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8o67sob2ajqt" path="res://Scripts/dice.gd" id="1_dice"]
 [ext_resource type="Texture2D" uid="uid://bufkrxiykfg8t" path="res://Assets/Sprites/Minigames/Dice/Dice.png" id="2_dice"]
-[ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="3_font"]
+[ext_resource type="FontVariation" path="res://Assets/Fonts/pixel_font.tres" id="3_font"]
 [ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="4_cash"]
 
 [node name="Dice" type="Node2D" unique_id=2034320219]
