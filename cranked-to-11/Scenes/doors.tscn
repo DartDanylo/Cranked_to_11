@@ -157,6 +157,7 @@ position = Vector2(-2, 7.75)
 shape = SubResource("RectangleShape2D_nxcm6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1270909857]
+disabled = true
 position = Vector2(-1.5, 8)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_5xvlh")

@@ -1,6 +1,6 @@
 extends Node2D
 
-const SPOTS = [Vector2(-25, -30), Vector2(20, -60), Vector2(40, 20), Vector2(90, 40), Vector2(-105, 50), Vector2(-60, 90), Vector2(60, 100)]
+const SPOTS = [Vector2(-25, -30), Vector2(20, -60), Vector2(40, 20), Vector2(90, 40), Vector2(-30, 60), Vector2(-60, 90), Vector2(60, 100)]
 
 @export var count := 5
 @export var dancing := false
