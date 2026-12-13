@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://o331sdni22"]
 
 [ext_resource type="Script" uid="uid://bcwoge5qdidcw" path="res://Scripts/dialogue.gd" id="1_dlg"]
+[ext_resource type="Texture2D" uid="uid://yyjrgh3xuipi" path="res://Assets/Sprites/Dialogue_box.png" id="2_box"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_box"]
+texture = ExtResource("2_box")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
 
 [node name="Dialogue" type="CanvasLayer" unique_id=1260714409]
 layer = 10
@@ -17,6 +25,7 @@ offset_right = -12.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_box")
 
 [node name="Label" type="Label" parent="Panel" unique_id=57850367]
 layout_mode = 1

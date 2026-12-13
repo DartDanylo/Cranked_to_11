@@ -33,10 +33,10 @@ func _ready() -> void:
 		sprite.modulate = Color.from_hsv(randf(), 0.5, 1.0)
 		person.add_child(sprite)
 		var bubble := Label.new()
-		bubble.position = Vector2(-60, -28)
-		bubble.size = Vector2(120, 10)
+		bubble.position = Vector2(-120, -32)
+		bubble.size = Vector2(240, 16)
 		bubble.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		bubble.add_theme_font_size_override("font_size", 8)
+		bubble.add_theme_font_size_override("font_size", 12)
 		bubble.add_theme_constant_override("outline_size", 4)
 		bubble.add_theme_color_override("font_outline_color", Color.BLACK)
 		person.add_child(bubble)
@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 		var bubble = person.get_child(1)
 		if randf() < delta * 0.06:
 			bubble.text = lines.pick_random()
-		elif randf() < delta * 0.3:
+		elif randf() < delta * 0.2:
 			bubble.text = ""
 		if dancing:
 			person.get_child(0).position.y = -abs(sin(time * 6 + i)) * 3

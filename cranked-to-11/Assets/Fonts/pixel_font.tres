@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="1_font"]
+
+[resource]
+base_font = ExtResource("1_font")
+opentype_features = {
+1801810542: 0
+}

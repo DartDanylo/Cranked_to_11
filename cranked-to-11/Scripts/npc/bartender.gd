@@ -73,7 +73,7 @@ func _shop() -> void:
 		options.append("*jump on the bar and give a speech* !!!")
 	elif Global.intoxication >= 6:
 		options.append("*order something that doesn't exist*")
-	elif Global.hour >= 3:
+	elif Global.hour >= 3 and not Global.flags.get("asked_night"):
 		options.append("how's the night?")
 	options.append("leave")
 
@@ -107,6 +107,7 @@ func _shop() -> void:
 			Global.update_stat("social", -1)
 			await Dialogue.start(["give me a pina on the beach", "huh..."])
 		"how's the night?":
+			Global.flags.asked_night = true
 			Global.update_stat("social", 1)
 			await Dialogue.start(["surprised anybody asked", "pretty awful"])
 		"leave":

@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://b1s7wh7nhqry6"]
 
-[ext_resource type="FontFile" uid="uid://cb64dlibjrpcq" path="res://Assets/Fonts/ConnectionIi-2wj8.otf" id="1_euems"]
+[ext_resource type="FontVariation" path="res://Assets/Fonts/pixel_font.tres" id="1_euems"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sam2y"]
 bg_color = Color(0.65720755, 0.20492381, 0.13866514, 1)

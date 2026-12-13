@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://d03p8kgboruqf" path="res://Audio/Record (online-voice-recorder.com).mp3" id="6_i6g32"]
 [ext_resource type="TileSet" uid="uid://c0rl73h3vs1ar" path="res://Assets/Sprites/Tilemap/Tile_set_club.tres" id="7_1l0tm"]
 [ext_resource type="Script" uid="uid://lxi0sjokuv70" path="res://Scripts/hour_label.gd" id="8_hour"]
-[ext_resource type="PackedScene" uid="uid://bjl6vwgqq2dlq" path="res://Scenes/doors.tscn" id="8_v158k"]
+[ext_resource type="PackedScene" uid="uid://bm7vkhummh46w" path="res://Scenes/doors.tscn" id="8_v158k"]
 [ext_resource type="Script" uid="uid://b66sydiav6yf1" path="res://Scripts/npc/bartender.gd" id="9_bar"]
 [ext_resource type="Script" uid="uid://cphp4uu2pw382" path="res://Scripts/npc/dice_guy.gd" id="10_dice"]
 [ext_resource type="Script" uid="uid://et00sglxrdav" path="res://Scripts/npc/croupier.gd" id="11_crou"]
@@ -27,6 +27,8 @@
 [ext_resource type="Script" uid="uid://snhkxjpat0t7" path="res://Scripts/npc/visitor.gd" id="25_visitor"]
 [ext_resource type="PackedScene" uid="uid://dv2yesp5r0b1l" path="res://Scenes/person.tscn" id="26_person"]
 [ext_resource type="AudioStream" uid="uid://xwnuxbf05vgx" path="res://Audio/music.mp3" id="27_music"]
+[ext_resource type="Texture2D" uid="uid://b5gwh74oy8uyc" path="res://Assets/Sprites/Characters/Old_friend.png" id="28_friend"]
+[ext_resource type="Texture2D" uid="uid://byt38jqshkian" path="res://Assets/Sprites/Characters/Police.png" id="29_police"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(78, 70)
@@ -151,12 +153,6 @@ script = ExtResource("11_crou")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Casino_zone" unique_id=1465340873]
 position = Vector2(22, -50)
 shape = SubResource("RectangleShape2D_drhl0")
-
-[node name="Croupier" type="Sprite2D" parent="." unique_id=925682180]
-position = Vector2(277, 8)
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("16_crou")
-offset = Vector2(0, -64)
 
 [node name="Dice_zone" type="Area2D" parent="." unique_id=1165962263]
 collision_layer = 4
@@ -332,22 +328,16 @@ position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_raver")
 disabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="OldFriend" unique_id=2122727845]
-modulate = Color(0.6, 0.7, 1, 1)
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("16_crou")
-offset = Vector2(0, -64)
+[node name="Sprite2D" parent="OldFriend" unique_id=2122727845 instance=ExtResource("26_person")]
+texture = ExtResource("28_friend")
 
 [node name="Cop" type="Area2D" parent="." unique_id=1118507365]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("20_cop")
 
-[node name="Sprite2D" type="Sprite2D" parent="Cop" unique_id=1788366155]
-modulate = Color(0.3, 0.3, 1, 1)
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("16_crou")
-offset = Vector2(0, -64)
+[node name="Sprite2D" parent="Cop" unique_id=1788366155 instance=ExtResource("26_person")]
+texture = ExtResource("29_police")
 
 [node name="LoanShark" type="Area2D" parent="." unique_id=406789288]
 collision_layer = 0

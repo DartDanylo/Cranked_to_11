@@ -45,7 +45,7 @@ Player=""
 
 [gui]
 
-theme/custom_font="res://Assets/Fonts/ConnectionIi-2wj8.otf"
+theme/custom_font="res://Assets/Fonts/pixel_font.tres"
 
 [input]
 
