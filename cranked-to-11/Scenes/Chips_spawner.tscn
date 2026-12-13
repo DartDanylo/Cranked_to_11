@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bhohc3s05mo2d"]
+
+[ext_resource type="Script" path="res://Scripts/chips_spawner.gd" id="1_mwtip"]
+[ext_resource type="PackedScene" path="res://Scenes/Chips.tscn" id="2_npi48"]
+
+[node name="Chips_spawner" type="Node2D" unique_id=132718397]
+script = ExtResource("1_mwtip")
+chips = ExtResource("2_npi48")
