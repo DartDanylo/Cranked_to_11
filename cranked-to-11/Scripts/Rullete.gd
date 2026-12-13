@@ -37,7 +37,7 @@ func _on_button_pressed() -> void:
 
 	var anim := spin_anim.get_animation("spin")
 	anim.track_set_key_value(0, 0, spin_anim.get_parent().rotation)
-	anim.track_set_key_value(0, 1, spin_anim.get_parent().rotation + 30)
+	anim.track_set_key_value(0, 1, spin_anim.get_parent().rotation + randf_range(30.0 ,500.0))
 	spin_anim.play("spin")
 
 
