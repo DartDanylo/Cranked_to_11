@@ -5,29 +5,78 @@
 [ext_resource type="Shader" uid="uid://cn1d60ssr6t82" path="res://Assets/Shaders/intoxication.gdshader" id="3_fx"]
 [ext_resource type="Shader" uid="uid://fvfcbtr3r2hg" path="res://Assets/Shaders/squiggle.gdshader" id="4_sq"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_sq"]
-seed = 1337
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sq"]
-width = 512
-height = 512
-seamless = true
-noise = SubResource("FastNoiseLite_sq")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq"]
-shader = ExtResource("4_sq")
-shader_parameter/strength = 0.0
-shader_parameter/noise = SubResource("NoiseTexture2D_sq")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx"]
-shader = ExtResource("3_fx")
-shader_parameter/warp_intensity = 0.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
 size = Vector2(12, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
 size = Vector2(16, 18)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sq"]
+seed = 1337
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sq"]
+noise = SubResource("FastNoiseLite_sq")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq"]
+shader = ExtResource("4_sq")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_sq")
+
+[sub_resource type="Animation" id="Animation_3smsa"]
+resource_name = "Dance"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.3490658503988659, 0.3490658503988659]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 0.2, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.4363323129985824, -0.4363323129985824]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335, 0.22, 0.43),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.86, 1.2), Vector2(1.2, 0.8)]
+}
 
 [sub_resource type="Animation" id="Animation_cvnsp"]
 resource_name = "Idle_front"
@@ -293,12 +342,18 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fkybt"]
 _data = {
+&"Dance": SubResource("Animation_3smsa"),
 &"Idle_front": SubResource("Animation_cvnsp"),
 &"RESET": SubResource("Animation_6t5aa"),
 &"Walk_Back": SubResource("Animation_x3wgy"),
 &"Walk_Front": SubResource("Animation_fkybt"),
 &"Walk_Side": SubResource("Animation_vgqql")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx"]
+shader = ExtResource("3_fx")
+shader_parameter/warp_intensity = 0.0
+shader_parameter/time_scale = 1.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1538702977 groups=["Player"]]
 y_sort_enabled = true
@@ -325,8 +380,8 @@ zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=865510524]
-material = SubResource("ShaderMaterial_sq")
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_sq")
 rotation = -0.2617994
 skew = -0.08726646
 texture = ExtResource("2_cvnsp")
@@ -338,10 +393,10 @@ frame = 1
 libraries/ = SubResource("AnimationLibrary_fkybt")
 autoplay = &"Idle_front"
 
-[node name="Effects" type="CanvasLayer" parent="."]
+[node name="Effects" type="CanvasLayer" parent="." unique_id=2087039023]
 layer = 2
 
-[node name="Screen" type="ColorRect" parent="Effects"]
+[node name="Screen" type="ColorRect" parent="Effects" unique_id=1175193286]
 material = SubResource("ShaderMaterial_fx")
 anchors_preset = 15
 anchor_right = 1.0
