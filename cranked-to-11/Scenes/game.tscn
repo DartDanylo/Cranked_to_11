@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://d03p8kgboruqf" path="res://Audio/Record (online-voice-recorder.com).mp3" id="6_i6g32"]
 [ext_resource type="TileSet" uid="uid://c0rl73h3vs1ar" path="res://Assets/Sprites/Tilemap/Tile_set_club.tres" id="7_1l0tm"]
 [ext_resource type="Script" uid="uid://lxi0sjokuv70" path="res://Scripts/hour_label.gd" id="8_hour"]
-[ext_resource type="PackedScene" uid="uid://bm7vkhummh46w" path="res://Scenes/doors.tscn" id="8_v158k"]
+[ext_resource type="PackedScene" uid="uid://bjl6vwgqq2dlq" path="res://Scenes/doors.tscn" id="8_v158k"]
 [ext_resource type="Script" uid="uid://b66sydiav6yf1" path="res://Scripts/npc/bartender.gd" id="9_bar"]
 [ext_resource type="Script" uid="uid://cphp4uu2pw382" path="res://Scripts/npc/dice_guy.gd" id="10_dice"]
 [ext_resource type="Script" uid="uid://et00sglxrdav" path="res://Scripts/npc/croupier.gd" id="11_crou"]

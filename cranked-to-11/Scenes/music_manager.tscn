@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://7270vogs5ph6"]
+
+[ext_resource type="AudioStream" uid="uid://brdmqagfom24h" path="res://Audio/Main_Theme (2).mp3" id="1_760hw"]
+
+[node name="Music_Manager" type="Node2D" unique_id=15415492]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=661001095]
+stream = ExtResource("1_760hw")
+autoplay = true
