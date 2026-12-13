@@ -12,7 +12,7 @@ const WINE := preload("res://wine.tres")
 const SHOT := preload("res://shot.tres")
 const POWDER := preload("res://poroshok.tres")
 const ID := preload("res://id.tres")
-const PILL := preload("res://lsd.tres")
+const PILL := preload("res://pill.tres")
 const ADRENALINE := preload("res://syringe.tres")
 const MUSHROOMS := preload("res://mushroom.tres")
 

@@ -11,6 +11,9 @@ var _timer := Timer.new()
 @onready var dance_floor = $"../Dance_zone"
 @onready var cop = $"../Cop"
 @onready var loan_shark_guy = $"../LoanShark"
+@onready var stranger = $"../Stranger"
+@onready var moth = $"../Moth"
+@onready var other_you = $"../OtherYou"
 
 
 func _ready() -> void:
@@ -45,15 +48,15 @@ func _events() -> Array:
 			at_bar = true
 	return [
 		{"run": spilled_drink, "when": at_bar or Global.dancing},
-		{"run": your_song, "when": true},
-		{"run": stranger_wants_wine, "when": has_wine},
+		{"run": your_song, "when": Global.dancing},
+		{"run": stranger_wants_wine, "when": has_wine and not stranger.visible},
 		{"run": loan_shark, "when": Global.debt > 0 and not loan_shark_guy.visible},
 		{"run": cops, "when": has_powder and not cop.visible},
 		{"run": too_drunk, "when": Global.intoxication >= 7},
 		# hallucinations
 		{"run": talking_wall, "when": Global.is_high()},
-		{"run": giant_moth, "when": Global.is_high()},
-		{"run": another_you, "when": Global.is_high()},
+		{"run": send_moth, "when": Global.is_high() and not moth.visible},
+		{"run": send_other_you, "when": Global.is_high() and not other_you.visible},
 		{"run": last_call, "when": Global.hour >= Global.DAWN - 1 and not Global.flags.get("last_call")},
 	]
 
@@ -107,15 +110,7 @@ func your_song() -> void:
 
 
 func stranger_wants_wine() -> void:
-	var answer = await Dialogue.ask("a stranger asks if they can have your wine", ["*give it*", "no"])
-	match answer:
-		0:
-			Global.inventory.remove_item(Global.WINE)
-			Global.update_stat("social", 2)
-			await Dialogue.start(["mannn youre the goat"])
-		1:
-			Global.update_stat("social", -1)
-			await Dialogue.start(["whatever meanie"])
+	stranger.arrive()
 
 
 func loan_shark() -> void:
@@ -149,6 +144,14 @@ func talking_wall() -> void:
 		2:
 			Global.update_stat("social", 2)
 			await Dialogue.start(["people luv this"])
+
+
+func send_moth() -> void:
+	moth.arrive(giant_moth)
+
+
+func send_other_you() -> void:
+	other_you.arrive(another_you)
 
 
 func giant_moth() -> void:

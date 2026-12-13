@@ -5,29 +5,25 @@
 [ext_resource type="Shader" uid="uid://cn1d60ssr6t82" path="res://Assets/Shaders/intoxication.gdshader" id="3_fx"]
 [ext_resource type="Shader" uid="uid://fvfcbtr3r2hg" path="res://Assets/Shaders/squiggle.gdshader" id="4_sq"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_sq"]
-seed = 1337
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sq"]
-width = 512
-height = 512
-seamless = true
-noise = SubResource("FastNoiseLite_sq")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq"]
-shader = ExtResource("4_sq")
-shader_parameter/strength = 0.0
-shader_parameter/noise = SubResource("NoiseTexture2D_sq")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx"]
-shader = ExtResource("3_fx")
-shader_parameter/warp_intensity = 0.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
 size = Vector2(12, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
 size = Vector2(16, 18)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sq"]
+seed = 1337
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sq"]
+noise = SubResource("FastNoiseLite_sq")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq"]
+shader = ExtResource("4_sq")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_sq")
 
 [sub_resource type="Animation" id="Animation_cvnsp"]
 resource_name = "Idle_front"
@@ -300,6 +296,11 @@ _data = {
 &"Walk_Side": SubResource("Animation_vgqql")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx"]
+shader = ExtResource("3_fx")
+shader_parameter/warp_intensity = 0.0
+shader_parameter/time_scale = 1.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1538702977 groups=["Player"]]
 y_sort_enabled = true
 collision_mask = 9
@@ -325,8 +326,8 @@ zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=865510524]
-material = SubResource("ShaderMaterial_sq")
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_sq")
 rotation = -0.2617994
 skew = -0.08726646
 texture = ExtResource("2_cvnsp")
@@ -338,10 +339,10 @@ frame = 1
 libraries/ = SubResource("AnimationLibrary_fkybt")
 autoplay = &"Idle_front"
 
-[node name="Effects" type="CanvasLayer" parent="."]
+[node name="Effects" type="CanvasLayer" parent="." unique_id=1350731983]
 layer = 2
 
-[node name="Screen" type="ColorRect" parent="Effects"]
+[node name="Screen" type="ColorRect" parent="Effects" unique_id=369715298]
 material = SubResource("ShaderMaterial_fx")
 anchors_preset = 15
 anchor_right = 1.0

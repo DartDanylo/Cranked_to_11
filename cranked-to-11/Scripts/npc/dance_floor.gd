@@ -44,9 +44,13 @@ func interact(_player) -> void:
 
 
 func dance(moves: int, time: float) -> int:
+	
 	busy = true
 	hits = 0
 	var player = get_tree().get_first_node_in_group("Player")
+	var anim_player = player.get_node("Sprite2D/Player_anim")
+	anim_player.play("Walk_Back")
+	
 	player.set_physics_process(false)
 	$Moves.show()
 	for i in moves:
