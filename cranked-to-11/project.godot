@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="Cranked_to_11"
-run/main_scene="uid://cvjhue4jcrbgc"
+run/main_scene="res://Scenes/menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0.039215688, 0.015686275, 0.105882354, 1)
 config/icon="res://icon.svg"
 
 [autoload]

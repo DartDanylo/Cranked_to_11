@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="2_26uow"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8wdix"]
-load_path = "res://.godot/imported/white-pill-medicine-tablet-scored-round-pharmacy-healthcare-png.png-e02ecf0e94885f6b93b8cb50c97bfb94.ctex"
 
 [resource]
 script = ExtResource("2_26uow")

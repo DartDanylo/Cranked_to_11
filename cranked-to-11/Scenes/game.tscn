@@ -53,15 +53,6 @@ size = Vector2(19, 30)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wc"]
 size = Vector2(60, 60)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bathwall"]
-size = Vector2(80, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bathleft"]
-size = Vector2(4, 128)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bathside"]
-size = Vector2(4, 64)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dance"]
 size = Vector2(96, 79)
 
@@ -78,6 +69,15 @@ fill_from = Vector2(0.484375, 0.47743055)
 size = Vector2(12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raver"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bathwall"]
+size = Vector2(80, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bathside"]
+size = Vector2(4, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bathleft"]
+size = Vector2(4, 128)
 
 [node name="Game" type="Node2D" unique_id=788733651]
 y_sort_enabled = true
@@ -307,7 +307,6 @@ texture_scale = 0.76
 [node name="Doors" parent="." unique_id=622381818 instance=ExtResource("8_v158k")]
 position = Vector2(224, 32)
 
-
 [node name="Wallet" type="Area2D" parent="." unique_id=2025491696]
 position = Vector2(120, 90)
 collision_layer = 4
@@ -409,23 +408,23 @@ script = ExtResource("25_visitor")
 
 [node name="Person" parent="OtherYou" unique_id=32717676 instance=ExtResource("26_person")]
 
-[node name="BathroomWalls" type="StaticBody2D" parent="."]
+[node name="BathroomWalls" type="StaticBody2D" parent="." unique_id=861721228]
 
-[node name="Top" type="CollisionShape2D" parent="BathroomWalls"]
+[node name="Top" type="CollisionShape2D" parent="BathroomWalls" unique_id=894480748]
 position = Vector2(-120, 72)
 shape = SubResource("RectangleShape2D_bathwall")
 
-[node name="RightUpper" type="CollisionShape2D" parent="BathroomWalls"]
+[node name="RightUpper" type="CollisionShape2D" parent="BathroomWalls" unique_id=832961994]
 position = Vector2(-82, 80)
 shape = SubResource("RectangleShape2D_bathside")
 
-[node name="RightLower" type="CollisionShape2D" parent="BathroomWalls"]
+[node name="RightLower" type="CollisionShape2D" parent="BathroomWalls" unique_id=518501384]
 position = Vector2(-82, 160)
 shape = SubResource("RectangleShape2D_bathside")
 
-[node name="Left" type="CollisionShape2D" parent="BathroomWalls"]
+[node name="Left" type="CollisionShape2D" parent="BathroomWalls" unique_id=1352524061]
 position = Vector2(-162, 112)
 shape = SubResource("RectangleShape2D_bathleft")
 
-[node name="WC_Door" parent="." instance=ExtResource("8_v158k")]
+[node name="WC_Door" parent="." unique_id=88401349 instance=ExtResource("8_v158k")]
 position = Vector2(-80, 112)
