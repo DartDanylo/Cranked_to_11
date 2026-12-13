@@ -9,6 +9,7 @@ const DAWN := 6
 const SECONDS_PER_HOUR := 20.0
 const DRAIN_SECONDS := 20.0
 const WINE := preload("res://wine.tres")
+const SHOT := preload("res://shot.tres")
 const POWDER := preload("res://poroshok.tres")
 const ID := preload("res://id.tres")
 const PILL := preload("res://lsd.tres")

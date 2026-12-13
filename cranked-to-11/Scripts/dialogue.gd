@@ -48,7 +48,7 @@ func ask(question: String, options: Array) -> int:
 	show()
 	for i in options.size():
 		var button = Button.new()
-		button.text = options[i] # options stay readable, even when tripping
+		button.text = options[i]
 		button.pressed.connect(_on_choice_pressed.bind(i))
 		choices.add_child(button)
 		if i == 0:

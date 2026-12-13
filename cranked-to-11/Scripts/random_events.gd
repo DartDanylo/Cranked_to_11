@@ -105,11 +105,13 @@ func free_shots() -> void:
 		0:
 			Global.update_stat("intoxication", 1)
 			Global.update_stat("battery", 1)
+			Global.start_high(Global.SHOT) # shots hit like a mini high
 			await Dialogue.start(["nice one"])
 		1:
 			Global.update_stat("intoxication", 2)
 			Global.update_stat("battery", 2)
 			Global.update_stat("social", 1)
+			Global.start_high(Global.SHOT)
 			await Dialogue.start(["YEAHHHHH"])
 		2:
 			await Dialogue.start(["*borinnggg*"])

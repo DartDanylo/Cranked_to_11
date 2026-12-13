@@ -1,8 +1,4 @@
 extends Area2D
-# The bartender (Bar_zone). Checks your ID, sells wine, remembers if you were rude.
-# Menus have at most 4 options. Options ending in "!!!" are BIG MOVES: risky, huge, once a night.
-# Lines starting with "TODO:" describe what should be said - replace them with real lines.
-# If you rename an option, rename it in the match below it too.
 
 
 func interact(_player) -> void:
@@ -13,7 +9,7 @@ func interact(_player) -> void:
 	await _shop()
 
 
-# Different hello depending on the situation. The first one that fits wins.
+
 func _greeting() -> String:
 	if Global.flags.get("insulted_bartender"):
 		return "oh. you again"
@@ -47,7 +43,7 @@ func _id_check() -> bool:
 			await Dialogue.start(["yes"])
 		"oops, i forgot it home":
 			Global.update_stat("battery", -1)
-			await Dialogue.start(["well go and get it fuckwit", "TODO: hint that the dice guy sells IDs"])
+			await Dialogue.start(["well go and get it fuckwit", "hint that the dice guy sells IDs"])
 		"fuck off":
 			Global.flags.insulted_bartender = true
 			Global.update_stat("social", -1)

@@ -1,8 +1,6 @@
 extends Area2D
 
-# The dance floor. Stand here to dance: every tick you get social but lose a lot of social battery.
-# The drunker you are, the more likely you fall over (numbers are in Global._process).
-# The opposite of the bathroom.
+
 
 @onready var sign_label: Label = $Label
 
@@ -28,7 +26,7 @@ func interact(_player) -> void:
 		await Dialogue.start([lines.pick_random()])
 	elif answer == "*start a dance-off* !!!":
 		Global.flags.dance_off = true
-		if randf() < 0.5 - Global.drunkness() * 0.3: # harder when you're drunk
+		if randf() < 0.5 - Global.drunkness() * 0.3:
 			Global.crank("social", 4)
 			Global.update_stat("battery", -2)
 			await Dialogue.start(["you win the dance off", "congrats man"])

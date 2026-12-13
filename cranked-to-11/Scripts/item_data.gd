@@ -3,7 +3,7 @@ extends Resource
 # one kind of item. make a new one in the FileSystem, fill it in, done.
 
 @export var name: String = ""
-@export var icon: Texture2D # any picture works, it gets pixelated in the inventory
+@export var icon: Texture2D # any picture works
 @export var max_stack: int = 1
 @export var usable: bool = true # false for stuff you just show, like the ID
 @export var cranks: bool = false # can push stats to 11

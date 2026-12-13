@@ -2,13 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cwhnl73wvkull" path="res://Scripts/inventory_open.gd" id="1_wdn4f"]
 [ext_resource type="Resource" uid="uid://bpym5d2a0fb1n" path="res://inv.tres" id="2_k5gp2"]
-[ext_resource type="Shader" path="res://Assets/Shaders/pixelate.gdshader" id="3_px"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_px"]
-shader = ExtResource("3_px")
-shader_parameter/block_size = 5
-shader_parameter/color_levels = 8
-
 [node name="Inventory" type="Control" unique_id=1187725806 node_paths=PackedStringArray("grid")]
 layout_mode = 3
 anchors_preset = 15
@@ -35,21 +28,4 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 4
 
-[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
-copy_mode = 2
 
-[node name="Pixelate" type="ColorRect" parent="."]
-material = SubResource("ShaderMaterial_px")
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -150.0
-offset_right = 212.0
-offset_bottom = 54.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2

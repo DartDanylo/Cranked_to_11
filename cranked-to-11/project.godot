@@ -36,6 +36,10 @@ folder_colors={
 "res://Assets/Sprites/Tilemap/": "green"
 }
 
+[global_group]
+
+Player=""
+
 [input]
 
 move_forward={
