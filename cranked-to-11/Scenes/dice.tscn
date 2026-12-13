@@ -4,6 +4,31 @@
 [ext_resource type="Texture2D" uid="uid://bufkrxiykfg8t" path="res://Assets/Sprites/Minigames/Dice/Dice.png" id="2_dice"]
 [ext_resource type="FontVariation" path="res://Assets/Fonts/pixel_font.tres" id="3_font"]
 [ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="4_cash"]
+[ext_resource type="Texture2D" uid="uid://c0jlbnkrx06u2" path="res://Assets/Sprites/Minigames/Mini_BG.png" id="5_mwge8"]
+[ext_resource type="Theme" uid="uid://b1s7wh7nhqry6" path="res://Assets/Themes/Theme.tres" id="6_5cl0c"]
+[ext_resource type="Texture2D" uid="uid://6xyy0qxj3ds0" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons2.png" id="7_r6j2a"]
+[ext_resource type="Texture2D" uid="uid://c3icj4tharpon" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons3.png" id="8_gnkyj"]
+[ext_resource type="Texture2D" uid="uid://dy2bs5ydxb8ag" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons4.png" id="9_miysl"]
+[ext_resource type="Texture2D" uid="uid://cllp80gsjcwlu" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons5.png" id="10_geyl7"]
+[ext_resource type="Texture2D" uid="uid://bumg1mp0tki3l" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons6.png" id="11_s15lo"]
+[ext_resource type="Texture2D" uid="uid://bsgafdkexsrcw" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons7.png" id="12_oj68e"]
+[ext_resource type="Texture2D" uid="uid://c04e86rmjxphf" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons8.png" id="13_gnbk4"]
+[ext_resource type="Texture2D" uid="uid://cj83knucrqwa7" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons9.png" id="14_uvxky"]
+[ext_resource type="Texture2D" uid="uid://bkd8md426s1cx" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons10.png" id="15_1s3t7"]
+[ext_resource type="Texture2D" uid="uid://drlvh6eddqlhc" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons11.png" id="16_1j47q"]
+[ext_resource type="Texture2D" uid="uid://dumej4cyaecsp" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons12.png" id="17_1fgnw"]
+[ext_resource type="Texture2D" uid="uid://6e45sx7rtbvr" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons13.png" id="18_aj82m"]
+[ext_resource type="Texture2D" uid="uid://cr45dka5hkav0" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons14.png" id="19_dwkjm"]
+[ext_resource type="Texture2D" uid="uid://fetj6vucihf7" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons15.png" id="20_r1vrr"]
+[ext_resource type="Texture2D" uid="uid://d4bqre4x1nupd" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons16.png" id="21_aoijt"]
+[ext_resource type="Texture2D" uid="uid://w44uw3ujyn7p" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons17.png" id="22_ido6g"]
+[ext_resource type="Texture2D" uid="uid://g0ogfa8kodsq" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons18.png" id="23_4foko"]
+[ext_resource type="PackedScene" uid="uid://bhohc3s05mo2d" path="res://Scenes/Chips_spawner.tscn" id="24_5cl0c"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4dfk7"]
+load_path = "res://.godot/imported/Chip_buttons1.png-7c8162a16aa94a581cf630e7e68ee585.ctex"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_r6j2a"]
 
 [node name="Dice" type="Node2D" unique_id=2034320219]
 
@@ -15,6 +40,7 @@ offset_left = 178.0
 offset_top = 72.0
 offset_right = 278.0
 offset_bottom = 102.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "You"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -32,6 +58,7 @@ anchor_left = 0.59375
 anchor_top = 0.25
 anchor_right = 0.75
 anchor_bottom = 0.403125
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Opponent
 "
 horizontal_alignment = 1
@@ -49,27 +76,21 @@ offset_left = 189.0
 offset_top = 11.0
 offset_right = 489.0
 offset_bottom = 71.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_font")
 theme_override_font_sizes/normal_font_size = 32
 text = "Roll"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="LineEdit" type="LineEdit" parent="CanvasLayer" unique_id=718367187]
-offset_left = 286.0
-offset_top = 212.0
-offset_right = 354.5
-offset_bottom = 243.0
-placeholder_text = "Bet"
-alignment = 1
-metadata/_edit_use_anchors_ = true
-
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=475244391]
 anchors_preset = -1
-anchor_left = 0.359375
-anchor_top = 0.78125
-anchor_right = 0.646875
-anchor_bottom = 0.95625
+anchor_left = 0.35625
+anchor_top = 0.7375
+anchor_right = 0.64375
+anchor_bottom = 0.990625
+theme = ExtResource("6_5cl0c")
+theme_override_font_sizes/font_size = 64
 text = "Roll"
 metadata/_edit_use_anchors_ = true
 
@@ -77,6 +98,8 @@ metadata/_edit_use_anchors_ = true
 anchors_preset = -1
 anchor_right = 0.234375
 anchor_bottom = 0.125
+theme = ExtResource("6_5cl0c")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 script = ExtResource("4_cash")
 metadata/_edit_use_anchors_ = true
 
@@ -89,6 +112,7 @@ offset_top = 15.0
 offset_right = 2.0
 offset_bottom = 44.0
 grow_horizontal = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_font")
 text = "Esc to go back"
 
@@ -98,30 +122,133 @@ offset_left = 100.0
 offset_top = 250.0
 offset_right = 220.0
 offset_bottom = 306.0
+theme = ExtResource("6_5cl0c")
 text = "Cash out"
 
-[node name="Hint" type="Label" parent="CanvasLayer" unique_id=1150664530]
-offset_left = 370.0
-offset_top = 200.0
-offset_right = 600.0
-offset_bottom = 223.0
-text = "up / down = change bet"
-
-[node name="Hint2" type="Label" parent="CanvasLayer" unique_id=2015515286]
-offset_left = 370.0
-offset_top = 222.0
-offset_right = 600.0
-offset_bottom = 245.0
-text = "e to roll
-"
-
 [node name="AllIn" type="Button" parent="CanvasLayer" unique_id=1095610615]
-offset_left = 424.0
-offset_top = 250.0
-offset_right = 540.0
-offset_bottom = 306.0
+offset_left = 422.0
+offset_top = 248.0
+offset_right = 550.0
+offset_bottom = 304.0
+theme = ExtResource("6_5cl0c")
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 32
 text = "ALL IN!!!"
 
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=1402334081]
+z_index = -2
+offset_top = -1.0
+offset_right = 640.0
+offset_bottom = 319.0
+mouse_filter = 2
+texture = ExtResource("5_mwge8")
+
+[node name="Chip_buttons" type="Control" parent="CanvasLayer" unique_id=861470326]
+layout_mode = 3
+anchor_right = 0.0625
+anchor_bottom = 0.125
+metadata/_edit_use_anchors_ = true
+
+[node name="+1_chip" type="TextureButton" parent="CanvasLayer/Chip_buttons" unique_id=126788716]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 4.925
+anchor_right = 0.8
+anchor_bottom = 5.725
+theme = ExtResource("6_5cl0c")
+texture_normal = SubResource("CompressedTexture2D_4dfk7")
+texture_pressed = ExtResource("7_r6j2a")
+texture_hover = ExtResource("8_gnkyj")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="+5_chip" type="TextureButton" parent="CanvasLayer/Chip_buttons" unique_id=231760616]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 4.925
+anchor_right = 1.6
+anchor_bottom = 5.725
+theme = ExtResource("6_5cl0c")
+texture_normal = ExtResource("9_miysl")
+texture_pressed = ExtResource("10_geyl7")
+texture_hover = ExtResource("11_s15lo")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="+10_chip" type="TextureButton" parent="CanvasLayer/Chip_buttons" unique_id=871199115]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.6
+anchor_top = 4.925
+anchor_right = 2.4
+anchor_bottom = 5.725
+theme = ExtResource("6_5cl0c")
+texture_normal = ExtResource("12_oj68e")
+texture_pressed = ExtResource("13_gnbk4")
+texture_hover = ExtResource("14_uvxky")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="+20_chip" type="TextureButton" parent="CanvasLayer/Chip_buttons" unique_id=1348317688]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.4
+anchor_top = 4.925
+anchor_right = 3.2
+anchor_bottom = 5.725
+theme = ExtResource("6_5cl0c")
+texture_normal = ExtResource("15_1s3t7")
+texture_pressed = ExtResource("16_1j47q")
+texture_hover = ExtResource("17_1fgnw")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="+50_chip" type="TextureButton" parent="CanvasLayer/Chip_buttons" unique_id=337161974]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 3.2
+anchor_top = 4.925
+anchor_right = 4.0
+anchor_bottom = 5.725
+theme = ExtResource("6_5cl0c")
+texture_normal = ExtResource("18_aj82m")
+texture_pressed = ExtResource("19_dwkjm")
+texture_hover = ExtResource("20_r1vrr")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="+100_chip" type="TextureButton" parent="CanvasLayer/Chip_buttons" unique_id=1269955494]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 3.975
+anchor_top = 4.925
+anchor_right = 4.775
+anchor_bottom = 5.725
+theme = ExtResource("6_5cl0c")
+texture_normal = ExtResource("21_aoijt")
+texture_pressed = ExtResource("22_ido6g")
+texture_hover = ExtResource("23_4foko")
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Chips_spawner" parent="CanvasLayer" unique_id=132718397 instance=ExtResource("24_5cl0c")]
+position = Vector2(70, 8)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="CanvasLayer" unique_id=1502755220]
+position = Vector2(109, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/StaticBody2D" unique_id=120632857]
+position = Vector2(-18, 37)
+shape = SubResource("WorldBoundaryShape2D_r6j2a")
+
+[connection signal="spawn" from="CanvasLayer" to="CanvasLayer/Chips_spawner" method="spawn"]
 [connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/CashOut" to="CanvasLayer" method="_on_cash_out_pressed"]
 [connection signal="pressed" from="CanvasLayer/AllIn" to="CanvasLayer" method="_on_all_in_pressed"]
