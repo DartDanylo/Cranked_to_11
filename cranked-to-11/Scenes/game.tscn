@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://d03p8kgboruqf" path="res://Audio/Record (online-voice-recorder.com).mp3" id="6_i6g32"]
 [ext_resource type="TileSet" uid="uid://c0rl73h3vs1ar" path="res://Assets/Sprites/Tilemap/Tile_set_club.tres" id="7_1l0tm"]
 [ext_resource type="Script" uid="uid://lxi0sjokuv70" path="res://Scripts/hour_label.gd" id="8_hour"]
-[ext_resource type="PackedScene" uid="uid://bjl6vwgqq2dlq" path="res://Scenes/doors.tscn" id="8_v158k"]
+[ext_resource type="PackedScene" uid="uid://bm7vkhummh46w" path="res://Scenes/doors.tscn" id="8_v158k"]
 [ext_resource type="Script" uid="uid://b66sydiav6yf1" path="res://Scripts/npc/bartender.gd" id="9_bar"]
 [ext_resource type="Script" uid="uid://cphp4uu2pw382" path="res://Scripts/npc/dice_guy.gd" id="10_dice"]
 [ext_resource type="Script" uid="uid://et00sglxrdav" path="res://Scripts/npc/croupier.gd" id="11_crou"]
@@ -24,8 +24,11 @@
 [ext_resource type="Script" uid="uid://c8ptafv100njv" path="res://Scripts/npc/loan_shark.gd" id="21_shark"]
 [ext_resource type="Script" uid="uid://d1arak8jym1n1" path="res://Scripts/npc/stranger.gd" id="22_stranger"]
 [ext_resource type="Script" uid="uid://cxm5vl835sf1d" path="res://Scripts/npc/crowd.gd" id="23_crowd"]
+[ext_resource type="AudioStream" uid="uid://c6u48fk78dvuj" path="res://Assets/Themes/Main_Theme.mp3" id="24_6uxt2"]
 [ext_resource type="Script" uid="uid://snhkxjpat0t7" path="res://Scripts/npc/visitor.gd" id="25_visitor"]
 [ext_resource type="PackedScene" uid="uid://dv2yesp5r0b1l" path="res://Scenes/person.tscn" id="26_person"]
+[ext_resource type="Texture2D" uid="uid://b5gwh74oy8uyc" path="res://Assets/Sprites/Characters/Old_friend.png" id="28_friend"]
+[ext_resource type="Texture2D" uid="uid://byt38jqshkian" path="res://Assets/Sprites/Characters/Police.png" id="29_police"]
 [ext_resource type="Texture2D" uid="uid://cqp1dl8oqgoln" path="res://Assets/Sprites/Social_battery1.png" id="31_battery"]
 [ext_resource type="Texture2D" uid="uid://d1dib30p1funw" path="res://Assets/Sprites/Social_battery2.png" id="32_battery"]
 [ext_resource type="Texture2D" uid="uid://nsd6qn2xqrcs" path="res://Assets/Sprites/Social_battery3.png" id="33_battery"]
@@ -35,9 +38,6 @@
 [ext_resource type="Texture2D" uid="uid://rtyn3thnbd5d" path="res://Assets/Sprites/Social_Status1.png" id="37_status"]
 [ext_resource type="Texture2D" uid="uid://dj7pr2h5qa3oe" path="res://Assets/Sprites/Social_Status2.png" id="38_status"]
 [ext_resource type="Texture2D" uid="uid://doggss264pskm" path="res://Assets/Sprites/Social_Status3.png" id="39_status"]
-[ext_resource type="AudioStream" uid="uid://xwnuxbf05vgx" path="res://Audio/music.mp3" id="27_music"]
-[ext_resource type="Texture2D" uid="uid://b5gwh74oy8uyc" path="res://Assets/Sprites/Characters/Old_friend.png" id="28_friend"]
-[ext_resource type="Texture2D" uid="uid://byt38jqshkian" path="res://Assets/Sprites/Characters/Police.png" id="29_police"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(78, 70)
@@ -105,13 +105,11 @@ custom_minimum_size = Vector2(64, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 max_value = 10.0
-step = 1.0
 value = 10.0
 nine_patch_stretch = true
 texture_under = ExtResource("33_battery")
 texture_over = ExtResource("31_battery")
 texture_progress = ExtResource("32_battery")
-
 
 [node name="Label2" type="Label" parent="Control/UI/VBoxContainer" unique_id=1979425127]
 layout_mode = 2
@@ -124,7 +122,6 @@ custom_minimum_size = Vector2(64, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 max_value = 10.0
-step = 1.0
 nine_patch_stretch = true
 texture_under = ExtResource("36_bottle")
 texture_over = ExtResource("34_bottle")
@@ -132,7 +129,6 @@ texture_progress = ExtResource("35_bottle")
 tint_under = Color(0.35, 0.35, 0.4, 1)
 tint_over = Color(1, 1, 1, 0.6)
 tint_progress = Color(1.4, 2, 1.4, 1)
-
 
 [node name="Label3" type="Label" parent="Control/UI/VBoxContainer" unique_id=321409589]
 layout_mode = 2
@@ -145,14 +141,12 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 max_value = 10.0
-step = 1.0
 value = 5.0
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("39_status")
 texture_over = ExtResource("37_status")
 texture_progress = ExtResource("38_status")
-
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control/UI" unique_id=376413287]
 offset_right = 93.0
@@ -256,8 +250,8 @@ position = Vector2(1, 0.5)
 shape = SubResource("RectangleShape2D_dance")
 
 [node name="Music" type="AudioStreamPlayer2D" parent="Dance_zone" unique_id=1347840413]
-stream = ExtResource("27_music")
-volume_db = -11.664
+stream = ExtResource("24_6uxt2")
+volume_db = -47.657
 max_distance = 400.0
 
 [node name="Moves" type="CanvasLayer" parent="Dance_zone" unique_id=1893289914]
@@ -267,7 +261,6 @@ visible = false
 [node name="Arrow" type="Sprite2D" parent="Dance_zone/Moves" unique_id=438084512]
 position = Vector2(320, 70)
 scale = Vector2(4, 4)
-
 
 [node name="Lights" type="Node2D" parent="." unique_id=460399060]
 

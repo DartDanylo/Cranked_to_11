@@ -32,7 +32,7 @@ func interact(_player) -> void:
 			get_tree().change_scene_to_file("res://Scenes/dice.tscn")
 		"*buy a fake ID - $3*":
 			if Global.buy(Global.ID, 3):
-				await Dialogue.start(["he pulls an ID out of his sock", "the photo is clearly mclovin"])
+				await Dialogue.start(["he pulls an ID out of his sock", "the photo is familiar..."])
 			else:
 				await Dialogue.start(["Oh wEll yOuR LosS"])
 		"*try to hug him*":
