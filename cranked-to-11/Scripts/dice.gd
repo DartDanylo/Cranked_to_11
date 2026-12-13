@@ -5,20 +5,18 @@ extends CanvasLayer
 @onready var text: RichTextLabel = $Text
 @onready var player_dice: Sprite2D = $You/PlayerDice
 @onready var opponent_dice: Sprite2D = $House/HouseDice
+@onready var line_edit: LineEdit = $LineEdit
 @onready var you_label: Label = $You
 @onready var roll_button: Button = $Button
 @onready var cash_out_button: Button = $CashOut
-@onready var chips_spawner: Node2D = $Chips_spawner
-
-
 
 var is_rolling := false
 var pot := 0
 var streak := 0
-var bet : int
 
-signal spawn(type: int)
 
+func _ready() -> void:
+	line_edit.text = "1"
 
 
 func _process(_delta: float) -> void:
@@ -31,6 +29,10 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		cash_out()
 		get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	elif event.is_action_pressed("ui_up"):
+		line_edit.text = str(int(line_edit.text) + 1)
+	elif event.is_action_pressed("ui_down"):
+		line_edit.text = str(max(int(line_edit.text) - 1, 1))
 	elif event.is_action_pressed("interact") and !is_rolling:
 		_on_button_pressed()
 
@@ -39,9 +41,10 @@ func _on_button_pressed() -> void:
 	if is_rolling:
 		return
 
-	bet = pot
+	var bet = pot
 	if pot == 0:
 		# a new bet from your own cash
+		bet = int(line_edit.text)
 		if bet <= 0:
 			text.text = "Bad bet"
 			return
@@ -100,7 +103,7 @@ func _on_button_pressed() -> void:
 func _on_all_in_pressed() -> void:
 	if is_rolling or pot > 0:
 		return
-	bet = Global.cash
+	line_edit.text = str(Global.cash)
 	_on_button_pressed()
 
 
@@ -124,51 +127,3 @@ func update_buttons() -> void:
 	else:
 		roll_button.text = "Roll"
 		cash_out_button.hide()
-
-
-func _on__chip_pressed() -> void:
-	if is_rolling or pot >= Global.cash:
-		return
-	spawn.emit(0)
-	pot += 1
-
-
-func _on_reset_bet_pressed() -> void:
-	pot = 0
-	for child in chips_spawner.get_children():
-		child.queue_free()
-
-
-func _on__chip5_pressed() -> void:
-	if is_rolling or pot+4 >= Global.cash:
-		return
-	spawn.emit(1)
-	pot += 5
-
-
-func _on__chip10_pressed() -> void:
-	if is_rolling or pot+9 >= Global.cash:
-		return
-	spawn.emit(2)
-	pot += 10
-
-
-func _on__chip20_pressed() -> void:
-	if is_rolling or pot+19 >= Global.cash:
-		return
-	spawn.emit(3)
-	pot += 20
-
-
-func _on__chip50_pressed() -> void:
-	if is_rolling or pot+49 >= Global.cash:
-		return
-	spawn.emit(4)
-	pot += 50
-
-
-func _on__chip100_pressed() -> void:
-	if is_rolling or pot+99 >= Global.cash:
-		return
-	spawn.emit(5)
-	pot += 100
