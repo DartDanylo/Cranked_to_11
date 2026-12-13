@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://cxm5vl835sf1d" path="res://Scripts/npc/crowd.gd" id="23_crowd"]
 [ext_resource type="Script" uid="uid://snhkxjpat0t7" path="res://Scripts/npc/visitor.gd" id="25_visitor"]
 [ext_resource type="PackedScene" uid="uid://dv2yesp5r0b1l" path="res://Scenes/person.tscn" id="26_person"]
+[ext_resource type="AudioStream" uid="uid://xwnuxbf05vgx" path="res://Audio/music.mp3" id="27_music"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(78, 70)
@@ -212,11 +213,11 @@ script = ExtResource("13_wc")
 shape = SubResource("RectangleShape2D_wc")
 
 [node name="Label" type="Label" parent="Bathroom_zone" unique_id=434969228]
-offset_left = -20.0
+offset_left = -60.0
 offset_top = -20.0
-offset_right = 20.0
+offset_right = 60.0
 offset_bottom = 20.0
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 16
 text = "WC"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -231,12 +232,17 @@ script = ExtResource("15_dance")
 position = Vector2(1, 0.5)
 shape = SubResource("RectangleShape2D_dance")
 
+[node name="Music" type="AudioStreamPlayer2D" parent="Dance_zone" unique_id=1347840413]
+stream = ExtResource("27_music")
+volume_db = -11.664
+max_distance = 400.0
+
 [node name="Label" type="Label" parent="Dance_zone" unique_id=376871311]
-offset_left = -35.0
+offset_left = -60.0
 offset_top = -30.0
-offset_right = 35.0
+offset_right = 60.0
 offset_bottom = 30.0
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 16
 text = "DANCE FLOOR"
 horizontal_alignment = 1
 vertical_alignment = 1

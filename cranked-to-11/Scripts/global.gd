@@ -30,12 +30,13 @@ const WEIRD_WORDS := ["bees", "the void", "ELEVEN", "your mum", "wario", "commun
 var chip_type = 0
 
 var social: int = 5
-var battery: int = 4
+var battery: int = 6
 var intoxication: int = 0
 var cash: int = 10
 var debt: int = 0
 var hour: int = 0
 var player_position = null
+var music_time := 0.0
 var hiding := false 
 var dancing := false 
 var flags := {}
@@ -237,7 +238,7 @@ func buy(item: ItemData, price: int) -> bool:
 
 func reset() -> void:
 	social = 5
-	battery = 4
+	battery = 6
 	intoxication = 0
 	cash = 10
 	debt = 0

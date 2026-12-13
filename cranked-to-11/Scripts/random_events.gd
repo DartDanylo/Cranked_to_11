@@ -29,7 +29,10 @@ func _ready() -> void:
 func _intro() -> void:
 	await Dialogue.start([
 		"You got invited to ts party",
-		"Do something untill 6 am",
+		"you cant get friends irl, so why dont we reedeem ourselves in a videogame",
+		"use various ways and climb to the top of the social hierarchy",
+		"WASD or arrows to move, e to interact, tab for inventory",
+		"go to the toilet and be a social outcast to regain social battery",
 		"endings found: %d/%d" % [Global.endings_found.size(), Global.ENDINGS.size()],
 	])
 
