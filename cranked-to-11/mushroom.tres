@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bxc8l6grg63do"]
 
 [ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="1_f3hdm"]
-[ext_resource type="Texture2D" uid="uid://dud2hqgaw2l8l" path="res://Assets/Sprites/Items/88374837-b2b9-45a2-914c-d930da9741fa_removalai_preview.png" id="2_icon"]
+[ext_resource type="Texture2D" uid="uid://cj82d73y0wxc6" path="res://Assets/Sprites/Items/Mushroom.png" id="1_nsxnq"]
 
 [resource]
 script = ExtResource("1_f3hdm")
 name = "Mushrooms"
-icon = ExtResource("2_icon")
+icon = ExtResource("1_nsxnq")
 max_stack = 3
 battery = 1
 social = 1

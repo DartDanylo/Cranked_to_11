@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b81p7ufdlxafy"]
 
 [ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="1_2f7cn"]
-[ext_resource type="Texture2D" uid="uid://dpmhkl4vgay2r" path="res://Assets/Sprites/Items/white_powder.png" id="1_j6wct"]
+[ext_resource type="Texture2D" uid="uid://b64tychfqja3d" path="res://Assets/Sprites/Items/Drug.png" id="1_7nptr"]
 [ext_resource type="AudioStream" uid="uid://d03p8kgboruqf" path="res://Audio/Record (online-voice-recorder.com).mp3" id="2_snd"]
 
 [resource]
 script = ExtResource("1_2f7cn")
 name = "White powder"
-icon = ExtResource("1_j6wct")
+icon = ExtResource("1_7nptr")
 battery = 4
 social = 1
 intoxication = 1

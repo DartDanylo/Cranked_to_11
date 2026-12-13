@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj0jrkp5u0vlp"
-path="res://.godot/imported/clear-glass-with-red-wine.png-4b6985dfd3658e735677ecd92d372ab0.ctex"
+uid="uid://dcq3ky6j5jnu4"
+path="res://.godot/imported/Menu.png-2e2d71caff4487b20dc1baa351e500e7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Items/clear-glass-with-red-wine.png"
-dest_files=["res://.godot/imported/clear-glass-with-red-wine.png-4b6985dfd3658e735677ecd92d372ab0.ctex"]
+source_file="res://Assets/Sprites/Menu.png"
+dest_files=["res://.godot/imported/Menu.png-2e2d71caff4487b20dc1baa351e500e7.ctex"]
 
 [params]
 
