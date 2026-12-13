@@ -17,14 +17,15 @@
 [ext_resource type="Script" uid="uid://beooj2gai1g1t" path="res://Scripts/npc/dance_floor.gd" id="15_dance"]
 [ext_resource type="Texture2D" uid="uid://caorxximxpcax" path="res://icon.svg" id="16_crou"]
 [ext_resource type="Script" uid="uid://burt8p0fjkwky" path="res://Scripts/npc/wallet.gd" id="17_wallet"]
+[ext_resource type="Texture2D" uid="uid://bvyahlaa3ry6r" path="res://Assets/Sprites/Items/Wallet.png" id="18_fkdbe"]
 [ext_resource type="Script" uid="uid://dkmgmlhyj6man" path="res://Scripts/npc/raver.gd" id="18_raver"]
 [ext_resource type="Script" uid="uid://cox8ccvduq6bj" path="res://Scripts/npc/old_friend.gd" id="19_friend"]
 [ext_resource type="Script" uid="uid://d4aetd2pydo00" path="res://Scripts/npc/cop.gd" id="20_cop"]
-[ext_resource type="Script" path="res://Scripts/npc/loan_shark.gd" id="21_shark"]
-[ext_resource type="Script" path="res://Scripts/npc/stranger.gd" id="22_stranger"]
-[ext_resource type="Script" path="res://Scripts/npc/crowd.gd" id="23_crowd"]
-[ext_resource type="Script" path="res://Scripts/npc/visitor.gd" id="25_visitor"]
-[ext_resource type="PackedScene" path="res://Scenes/person.tscn" id="26_person"]
+[ext_resource type="Script" uid="uid://c8ptafv100njv" path="res://Scripts/npc/loan_shark.gd" id="21_shark"]
+[ext_resource type="Script" uid="uid://d1arak8jym1n1" path="res://Scripts/npc/stranger.gd" id="22_stranger"]
+[ext_resource type="Script" uid="uid://cxm5vl835sf1d" path="res://Scripts/npc/crowd.gd" id="23_crowd"]
+[ext_resource type="Script" uid="uid://snhkxjpat0t7" path="res://Scripts/npc/visitor.gd" id="25_visitor"]
+[ext_resource type="PackedScene" uid="uid://dv2yesp5r0b1l" path="res://Scenes/person.tscn" id="26_person"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(78, 70)
@@ -295,8 +296,8 @@ script = ExtResource("17_wallet")
 shape = SubResource("RectangleShape2D_wallet")
 
 [node name="Sprite2D" type="Sprite2D" parent="Wallet" unique_id=138447076]
-scale = Vector2(0.0625, 0.0625)
-texture = ExtResource("16_crou")
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("18_fkdbe")
 
 [node name="Raver" type="Area2D" parent="." unique_id=1393873970]
 position = Vector2(-25, -30)
@@ -341,56 +342,56 @@ scale = Vector2(0.125, 0.125)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
-[node name="LoanShark" type="Area2D" parent="."]
+[node name="LoanShark" type="Area2D" parent="." unique_id=406789288]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("21_shark")
 
-[node name="Sprite2D" type="Sprite2D" parent="LoanShark"]
+[node name="Sprite2D" type="Sprite2D" parent="LoanShark" unique_id=1227074180]
 modulate = Color(1, 0.8, 0.3, 1)
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
-[node name="Stranger" type="Area2D" parent="."]
+[node name="Stranger" type="Area2D" parent="." unique_id=204494437]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("22_stranger")
 
-[node name="Sprite2D" type="Sprite2D" parent="Stranger"]
+[node name="Sprite2D" type="Sprite2D" parent="Stranger" unique_id=1579191798]
 modulate = Color(1, 0.6, 0.9, 1)
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
-[node name="DJ" type="Sprite2D" parent="."]
+[node name="DJ" type="Sprite2D" parent="." unique_id=203481544]
 modulate = Color(0.8, 0.5, 1, 1)
 position = Vector2(-80, -78)
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
-[node name="Crowd" type="Node2D" parent="."]
+[node name="Crowd" type="Node2D" parent="." unique_id=1875563717]
 y_sort_enabled = true
 script = ExtResource("23_crowd")
 
-[node name="Dancers" type="Node2D" parent="."]
+[node name="Dancers" type="Node2D" parent="." unique_id=156073724]
 y_sort_enabled = true
 position = Vector2(-80, -40)
 script = ExtResource("23_crowd")
 count = 4
 dancing = true
 
-[node name="Moth" type="Node2D" parent="."]
+[node name="Moth" type="Node2D" parent="." unique_id=1349702694]
 script = ExtResource("25_visitor")
 
-[node name="Sprite2D" type="Sprite2D" parent="Moth"]
+[node name="Sprite2D" type="Sprite2D" parent="Moth" unique_id=142152828]
 modulate = Color(0.8, 0.65, 0.4, 1)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
-[node name="OtherYou" type="Node2D" parent="."]
+[node name="OtherYou" type="Node2D" parent="." unique_id=411691954]
 script = ExtResource("25_visitor")
 
-[node name="Person" parent="OtherYou" instance=ExtResource("26_person")]
+[node name="Person" parent="OtherYou" unique_id=32717676 instance=ExtResource("26_person")]
