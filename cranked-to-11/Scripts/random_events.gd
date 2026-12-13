@@ -42,9 +42,7 @@ func _events() -> Array:
 		{"run": stranger_wants_wine, "when": has_wine},
 		{"run": loan_shark, "when": Global.debt > 0},
 		{"run": cops, "when": has_powder},
-		{"run": old_friend, "when": Global.social >= 7},
 		{"run": too_drunk, "when": Global.intoxication >= 7},
-		{"run": raver_pill, "when": Global.hour >= 1 and not Global.flags.get("raver")},
 		# hallucinations
 		{"run": talking_wall, "when": Global.is_high()},
 		{"run": giant_moth, "when": Global.is_high()},
@@ -177,19 +175,6 @@ func cops() -> void:
 
 
 
-func old_friend() -> void:
-	Global.update_stat("battery", 1)
-	await Dialogue.start(["an old friend spots you and comes over"])
-	var answer = await Dialogue.ask("im paying today", ["wine please", "just some cash for the tables"])
-	match answer:
-		0:
-			Global.inventory.add_item(Global.WINE)
-			await Dialogue.start(["they hand you a glass"])
-		1:
-			Global.update_stat("cash", 4)
-			await Dialogue.start(["they slip you $4"])
-
-
 func too_drunk() -> void:
 	Global.update_stat("battery", -1)
 	await Dialogue.start(["the room starts spinning", "you have to hold onto something"])
@@ -198,21 +183,6 @@ func too_drunk() -> void:
 func last_call() -> void:
 	Global.flags.last_call = true
 	await Dialogue.start(["last call people", "the night is almost over"])
-
-
-func raver_pill() -> void:
-	Global.flags.raver = true
-	var answer = await Dialogue.ask("a weird guy offers you a pill", ["*swallow it*", "*pocket it*", "no thanks"])
-	match answer:
-		0:
-			player._on_item_consumed(Global.PILL)
-			await Dialogue.start(["the walls start breathing"])
-		1:
-			Global.inventory.add_item(Global.PILL)
-			await Dialogue.start(["they wink and disappear into the crowd"])
-		2:
-			Global.update_stat("social", -1)
-			await Dialogue.start(["they look at you like you're a cop"])
 
 
 func talking_wall() -> void:
