@@ -5,7 +5,7 @@
 [ext_resource type="FontVariation" path="res://Assets/Fonts/pixel_font.tres" id="3_c3b6i"]
 [ext_resource type="Script" uid="uid://bfhs6tjso43qt" path="res://Scripts/cash.gd" id="4_cash1"]
 [ext_resource type="Theme" uid="uid://b1s7wh7nhqry6" path="res://Assets/Themes/Theme.tres" id="5_0sqyw"]
-[ext_resource type="PackedScene" uid="uid://br5neuv6836oj" path="res://Scenes/Chips_spawner.tscn" id="5_ju2cq"]
+[ext_resource type="PackedScene" uid="uid://bhohc3s05mo2d" path="res://Scenes/Chips_spawner.tscn" id="5_ju2cq"]
 [ext_resource type="Texture2D" uid="uid://c0jlbnkrx06u2" path="res://Assets/Sprites/Minigames/Mini_BG.png" id="6_2n6j1"]
 [ext_resource type="Texture2D" uid="uid://6xyy0qxj3ds0" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons2.png" id="8_fatcf"]
 [ext_resource type="Texture2D" uid="uid://c3icj4tharpon" path="res://Assets/Sprites/Minigames/Rullete/Buttons/Chip_buttons3.png" id="9_blryx"]

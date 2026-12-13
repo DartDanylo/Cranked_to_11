@@ -49,6 +49,8 @@ texture = ExtResource("2_dice")
 hframes = 6
 
 [node name="Text" type="RichTextLabel" parent="CanvasLayer" unique_id=642941013]
+anchors_preset = -1
+anchor_bottom = 0.028125
 offset_left = 189.0
 offset_top = 11.0
 offset_right = 489.0
@@ -76,8 +78,12 @@ anchor_left = 0.3625
 anchor_top = 0.740625
 anchor_right = 0.65
 anchor_bottom = 0.99375
+offset_left = -4.0
+offset_top = -3.0
+offset_right = -4.0
+offset_bottom = -3.0
 theme = ExtResource("6_5cl0c")
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 32
 text = "Roll"
 metadata/_edit_use_anchors_ = true
 
@@ -107,6 +113,7 @@ offset_left = 100.0
 offset_top = 250.0
 offset_right = 220.0
 offset_bottom = 306.0
+theme = ExtResource("6_5cl0c")
 text = "Cash out"
 
 [node name="Hint" type="Label" parent="CanvasLayer" unique_id=1150664530]
@@ -114,10 +121,10 @@ anchors_preset = -1
 anchor_top = 0.634375
 anchor_right = 0.359375
 anchor_bottom = 0.70625
-offset_left = 1.0
-offset_top = 92.0
-offset_right = 1.0
-offset_bottom = 92.0
+offset_left = -1.0
+offset_top = 10.0
+offset_right = -1.0
+offset_bottom = 10.0
 text = "Arrows to change bet"
 metadata/_edit_use_anchors_ = true
 
@@ -127,18 +134,18 @@ anchor_left = 0.00625
 anchor_top = 0.703125
 anchor_right = 0.365625
 anchor_bottom = 0.81875
-offset_left = -1.0
-offset_top = 51.0
-offset_right = -1.0
-offset_bottom = 51.0
+offset_left = -3.0
+offset_top = -31.0
+offset_right = -3.0
+offset_bottom = -31.0
 text = "E to roll
 "
 metadata/_edit_use_anchors_ = true
 
 [node name="AllIn" type="Button" parent="CanvasLayer" unique_id=1095610615]
-offset_left = 424.0
+offset_left = 509.0
 offset_top = 250.0
-offset_right = 540.0
+offset_right = 637.0
 offset_bottom = 306.0
 theme = ExtResource("6_5cl0c")
 theme_override_font_sizes/font_size = 32
