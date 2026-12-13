@@ -259,6 +259,21 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="Text2" type="RichTextLabel" parent="CanvasLayer" unique_id=1027304752]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 46.0
+grow_horizontal = 0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.11372549, 0.6313726, 0.08627451, 1)
+theme_override_fonts/normal_font = ExtResource("3_c3b6i")
+theme_override_font_sizes/normal_font_size = 16
+text = "Esc to go back"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Line2D" type="Line2D" parent="CanvasLayer" unique_id=1384354061]
 position = Vector2(578, 215)
 points = PackedVector2Array(0, 0, 0, 23.285)
@@ -283,26 +298,6 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Bet
 "
-
-[node name="OptionButton" type="OptionButton" parent="CanvasLayer" unique_id=1965281579]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 138.0
-offset_top = -72.0
-offset_right = 226.0
-offset_bottom = -41.0
-grow_horizontal = 2
-grow_vertical = 0
-item_count = 3
-popup/item_0/text = "Black"
-popup/item_0/id = 0
-popup/item_1/text = "Red"
-popup/item_1/id = 1
-popup/item_2/text = "Green"
-popup/item_2/id = 2
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer" unique_id=639078921]
 offset_left = 548.0
@@ -358,9 +353,49 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Green"
 
+[node name="Croupier" type="Label" parent="CanvasLayer"]
+offset_left = 176.0
+offset_top = 40.0
+offset_right = 976.0
+offset_bottom = 130.0
+theme_override_fonts/font = ExtResource("3_c3b6i")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Result" type="Label" parent="CanvasLayer"]
+offset_left = 276.0
+offset_top = 440.0
+offset_right = 876.0
+offset_bottom = 500.0
+theme_override_fonts/font = ExtResource("3_c3b6i")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AllIn" type="Button" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 105.0
+offset_top = -65.0
+offset_right = 235.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "ALL IN!!!"
+
 [connection signal="animation_finished" from="CanvasLayer/TextureRect/AnimationPlayer" to="CanvasLayer" method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="CanvasLayer/Line2D/Area2D" to="CanvasLayer" method="_on_area_2d_area_entered"]
 [connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer" method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button2" to="CanvasLayer" method="_on_button_red_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button3" to="CanvasLayer" method="_on_button_black_pressed"]
 [connection signal="pressed" from="CanvasLayer/Button4" to="CanvasLayer" method="_on_button_green_pressed"]
+[connection signal="pressed" from="CanvasLayer/AllIn" to="CanvasLayer" method="_on_all_in_pressed"]

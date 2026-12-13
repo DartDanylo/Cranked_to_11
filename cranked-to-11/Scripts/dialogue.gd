@@ -17,11 +17,18 @@ func _ready() -> void:
 	hide()
 
 
+func _process(_delta: float) -> void:
+	Global.wobble(self, 4.0) # wasted: the dialogue box slides off the screen
+
+
+# Shows lines one by one. "await Dialogue.start([...])" waits until they're all read.
 func start(new_lines: Array) -> void:
-	lines = new_lines
+	lines = new_lines.duplicate()
 	is_open = true
 	show()
 	next_line()
+	if is_open:
+		await finished
 
 
 func next_line() -> void:
@@ -30,18 +37,28 @@ func next_line() -> void:
 		hide()
 		finished.emit()
 	else:
-		label.text = lines.pop_front()
+		label.text = Global.weird_text(lines.pop_front()) # tripping: words go weird
 
 
-func ask(question: String, options: Array) -> void:
-	label.text = question
+
+func ask(question: String, options: Array) -> int:
+	if options.size() > 4:
+		push_warning("more than 4 options won't fit nicely: %s" % question)
+	label.text = Global.weird_text(question)
 	show()
 	for i in options.size():
 		var button = Button.new()
-		button.text = options[i]
+		button.text = options[i] # options stay readable, even when tripping
 		button.pressed.connect(_on_choice_pressed.bind(i))
 		choices.add_child(button)
-	choices.get_child(0).grab_focus()
+		if i == 0:
+			button.grab_focus()
+	return await choice_made
+
+
+#
+func pick(question: String, options: Array) -> String:
+	return options[await ask(question, options)]
 
 
 func _on_choice_pressed(i: int) -> void:

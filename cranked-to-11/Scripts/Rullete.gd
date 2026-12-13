@@ -1,38 +1,102 @@
 extends CanvasLayer
 
+# Roulette. Pick a colour, bet, spin. Red/black pays x2, green pays x23.
+# The croupier comments on everything you do - change his lines below.
 
-@onready var text: RichTextLabel = $Text
+var croupier_lines = {
+	"hello": ["place your bets guys", "ah you again. how delightful", "the wheel has been expecting you"],
+	"spin": ["round and round...", "let's go gambling", "here goes nothing"],
+	"win": ["won't you run another", "good for you..."],
+	"green": ["*insert ohnepixel but now hes screaming green*", "holy fuck", "i need to sit down"],
+	"lose": ["thanks for the donation bum", "bummers, eh", "better luck next time"],
+	"all_in": ["EVERYTHING? oh, i LOVE this job", "i'd also put my soul in your place"],
+	"wrong_colour": ["not the right one?"],
+	"broke": ["well duh bet your sock or something", "go take out a loan and comeback"],
+}
+
+@onready var text: RichTextLabel = $Text #
+@onready var result_label: Label = $Result
+@onready var croupier_label: Label = $Croupier
+@onready var wheel: TextureRect = $TextureRect
 @onready var spin_anim: AnimationPlayer = $TextureRect/AnimationPlayer
 @onready var line_edit: LineEdit = $LineEdit
-
 
 var is_spinning := false
 var bet := 0
 var bet_color := ""
 var roll_color := ""
+var all_in := false
+var meant_color := "" 
+var shake := 0.0 
+
+
+func _ready() -> void:
+	line_edit.text = "1"
+	croupier_says("hello")
+
+
+func _process(delta: float) -> void:
+	offset = Global.drunk_sway() + Vector2(randf_range(-shake, shake), randf_range(-shake, shake))
+	shake = move_toward(shake, 0.0, delta * 30.0)
+
+
+func croupier_says(what: String) -> void:
+	croupier_label.text = "CROUPIER: " + croupier_lines[what].pick_random()
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not is_spinning:
+	if is_spinning:
+		return
+	if event.is_action_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	elif event.is_action_pressed("ui_up"):
+		line_edit.text = str(int(line_edit.text) + 1)
+	elif event.is_action_pressed("ui_down"):
+		line_edit.text = str(max(int(line_edit.text) - 1, 1))
+
+
+func _on_all_in_pressed() -> void:
+	if is_spinning:
+		return
+	line_edit.text = str(Global.cash)
+	_on_button_pressed()
+	if is_spinning:
+		all_in = true
+		croupier_says("all_in")
 
 
 func _on_button_pressed() -> void:
 	if is_spinning:
 		return
 	if bet_color == "":
-		text.text = "Pick a colour"
+		result_label.text = "Pick a colour"
 		return
 	bet = int(line_edit.text)
+	if Global.cash == 0:
+		croupier_says("broke")
+		return
 	if bet <= 0:
-		text.text = "Bad bet"
+		result_label.text = "Bad bet"
 		return
 	if Global.cash < bet:
-		text.text = "No money"
+		result_label.text = "No money"
 		return
+
+	all_in = Global.drunk_bet(bet) != bet
+	if all_in:
+		bet = Global.cash
+
+	
+	meant_color = ""
+	if randf() < Global.drunkness() * 0.5:
+		meant_color = bet_color
+		while bet_color == meant_color:
+			bet_color = ["Red", "Black", "Green"].pick_random()
 
 	is_spinning = true
 	roll_color = ""
+	result_label.text = "$" + str(bet) + " on " + bet_color + "..."
+	croupier_says("spin")
 	Global.update_stat("cash", -bet)
 
 	var anim := spin_anim.get_animation("spin")
@@ -57,20 +121,44 @@ func _on_area_2d_area_entered(area: Area2D):
 
 func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	is_spinning = false
-	var number := text.text
 	if roll_color == bet_color:
-		var winnings := bet * (23 if roll_color == "Green" else 2)
+		var winnings = bet * 2
+		if roll_color == "Green":
+			winnings = bet * 23
 		Global.update_stat("cash", winnings)
-		text.text = "%s - you win $%d" % [number, winnings]
+		if bet >= 5: 
+			Global.update_stat("social", 1)
+		result_label.text = "YOU WIN $" + str(winnings) + "!"
+		result_label.modulate = Color(0.4, 1.0, 0.5)
+		
+		var pop = create_tween()
+		pop.tween_property(wheel, "scale", Vector2(3.5, 3.5), 0.1)
+		pop.tween_property(wheel, "scale", Vector2(3, 3), 0.3)
+		if roll_color == "Green":
+			shake = 25.0
+			croupier_says("green")
+		else:
+			shake = 8.0
+			croupier_says("win")
 	else:
-		text.text = "%s - you lose" % number
+		if bet >= 5:
+			Global.update_stat("social", -1)
+		result_label.text = "you lose $" + str(bet)
+		result_label.modulate = Color(1.0, 0.35, 0.35)
+		croupier_says("lose")
+	if all_in:
+		result_label.text += " (ALL IN)"
+	if meant_color != "":
+		croupier_says("wrong_colour")
+		bet_color = meant_color
 
 
 func _select_color(color: String) -> void:
 	if is_spinning:
 		return
 	bet_color = color
-	text.text = "Betting on %s" % color
+	result_label.text = "Betting on " + color
+	result_label.modulate = Color.WHITE
 
 
 func _on_button_green_pressed() -> void:

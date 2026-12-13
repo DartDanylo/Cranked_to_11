@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bxc8l6grg63do"]
+
+[ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="1_f3hdm"]
+[ext_resource type="Texture2D" uid="uid://dud2hqgaw2l8l" path="res://Assets/Sprites/Items/88374837-b2b9-45a2-914c-d930da9741fa_removalai_preview.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_f3hdm")
+name = "Mushrooms"
+icon = ExtResource("2_icon")
+max_stack = 3
+battery = 1
+social = 1
+intoxication = 2
+high_time = 40.0
+high_strength = 0.9
+crash_battery = 2
+rainbow = 0.3
+melt = 1.0
+spin = 0.5
+size = 3.0
+inverted_controls = true
+metadata/_custom_type_script = "uid://bn5fcwa03n6pu"

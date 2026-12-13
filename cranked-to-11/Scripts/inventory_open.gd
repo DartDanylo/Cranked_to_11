@@ -1,6 +1,5 @@
 extends Control
 
-signal selection_changed(slot_index: int, slot: InventorySlot)
 signal item_consumed(item: ItemData)
 const CELL_SIZE := Vector2(100, 100)
 const ICON_MARGIN := 6
@@ -11,8 +10,8 @@ const ICON_MARGIN := 6
 
 var selected_index := -1
 
-var _cells: Array[Panel] = []        
-var _cell_slot: Array[int] = []      
+var _cells: Array[Panel] = []
+var _cell_slot: Array[int] = []
 var _style_normal: StyleBoxFlat
 var _style_selected: StyleBoxFlat
 var _name_label: Label
@@ -27,8 +26,6 @@ func _ready() -> void:
 	_name_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_name_label.position.y -= 250
 	_name_label.position.x -=50
-	grid.position.y += 50
-	grid.position.x+=50
 	add_child(_name_label)
 
 	if inventory:
@@ -126,13 +123,12 @@ func _select_cell(cell_index: int) -> void:
 		return
 	selected_index = new_index
 	_refresh_selection()
-	selection_changed.emit(selected_index, get_selected_slot())
 
 
 func _move_selection(step: int) -> void:
 	var current := maxi(_cell_slot.find(selected_index), 0)
 	var target := current + step
-	# Left/right wrap around the whole grid; up/down stop at the edges.
+	
 	if absi(step) == 1:
 		target = wrapi(target, 0, _cells.size())
 	elif target < 0 or target >= _cells.size():
@@ -154,10 +150,11 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("move_down", true):
 		step = cols
 	elif event.is_action_pressed("consume", true):
-		get_selected_slot().quantity-=1
-		item_consumed.emit(get_selected_slot().item)
-		_refresh_selection()
-		update_ui()
+		var slot := get_selected_slot()
+		if slot and slot.item and slot.quantity > 0 and slot.item.usable:
+			slot.quantity -= 1
+			item_consumed.emit(slot.item)
+			update_ui()
 	if step != 0:
 		_move_selection(step)
 		get_viewport().set_input_as_handled()
