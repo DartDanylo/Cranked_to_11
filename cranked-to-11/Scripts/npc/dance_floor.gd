@@ -1,15 +1,15 @@
 extends Area2D
 
-
+const MOVES = {"move_left": "LEFT", "move_right": "RIGHT", "move_forward": "UP", "move_down": "DOWN"}
 
 @onready var sign_label: Label = $Label
 
+var wanted := ""
+var hits := 0
+
 
 func _process(_delta: float) -> void:
-	if Global.dancing:
-		sign_label.text = "DANCE FLOOR\n*dancing*"
-	else:
-		sign_label.text = "DANCE FLOOR"
+	sign_label.text = "DANCE FLOOR\n*dancing*" if Global.dancing else "DANCE FLOOR"
 
 
 func interact(_player) -> void:
@@ -18,18 +18,45 @@ func interact(_player) -> void:
 		options.insert(1, "*start a dance-off* !!!")
 	var answer = await Dialogue.pick("djs  lowkey playing heat", options)
 	if answer == "*just dance*":
-		var lines = [
-			"you dance like nobody's watching everyone is watching",
-			"you try a move you saw on tiktok",
-			"someone starts copying your moves",
-		]
-		await Dialogue.start([lines.pick_random()])
+		var hits = await dance(8, 0.7)
+		if hits >= 7:
+			Global.update_stat("social", 1)
+			await Dialogue.start(["%d/8 - someone starts copying your moves" % hits])
+		elif hits <= 3:
+			Global.update_stat("social", -1)
+			await Dialogue.start(["%d/8 - you dance like nobody's watching. everyone is watching" % hits])
+		else:
+			await Dialogue.start(["%d/8 - you try a move you saw on tiktok" % hits])
 	elif answer == "*start a dance-off* !!!":
 		Global.flags.dance_off = true
-		if randf() < 0.5 - Global.drunkness() * 0.3:
+		var hits = await dance(10, 0.5)
+		if hits >= 9:
 			Global.crank("social", 4)
 			Global.update_stat("battery", -2)
-			await Dialogue.start(["you win the dance off", "congrats man"])
+			await Dialogue.start(["%d/10 - you win the dance off" % hits, "congrats man"])
 		else:
 			Global.update_stat("social", -2)
-			await Dialogue.start(["you slip mid-spin and take out a table"])
+			await Dialogue.start(["%d/10 - you slip mid-spin and take out a table" % hits])
+
+
+func dance(moves: int, time: float) -> int:
+	hits = 0
+	Dialogue.show()
+	for i in moves:
+		wanted = MOVES.keys().pick_random()
+		Dialogue.label.text = "DANCE: " + MOVES[wanted]
+		Dialogue.label.modulate = Color.WHITE
+		await get_tree().create_timer(time * (1.0 - Global.drunkness() * 0.4)).timeout
+	wanted = ""
+	Dialogue.label.modulate = Color.WHITE
+	Dialogue.hide()
+	return hits
+
+
+func _input(event: InputEvent) -> void:
+	for action in MOVES:
+		if wanted != "" and event.is_action_pressed(action):
+			if action == wanted:
+				hits += 1
+			Dialogue.label.modulate = Color.GREEN if action == wanted else Color.RED
+			wanted = ""
