@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kftd5hgxsgxu"
-path="res://.godot/imported/images.jpg-d4f5e3975d39dff142ce1921690a4d2c.ctex"
+uid="uid://bjdjfd2wlug1l"
+path="res://.godot/imported/white-pill-medicine-tablet-scored-round-pharmacy-healthcare-png.png-e02ecf0e94885f6b93b8cb50c97bfb94.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Items/images.jpg"
-dest_files=["res://.godot/imported/images.jpg-d4f5e3975d39dff142ce1921690a4d2c.ctex"]
+source_file="res://Assets/Sprites/Items/white-pill-medicine-tablet-scored-round-pharmacy-healthcare-png.png"
+dest_files=["res://.godot/imported/white-pill-medicine-tablet-scored-round-pharmacy-healthcare-png.png-e02ecf0e94885f6b93b8cb50c97bfb94.ctex"]
 
 [params]
 

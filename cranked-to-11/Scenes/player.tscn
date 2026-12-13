@@ -2,6 +2,26 @@
 
 [ext_resource type="Script" uid="uid://u8cjuxqi877b" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://dpqiyytjwfxi6" path="res://Assets/Sprites/Characters/PLayer/Player.png" id="2_cvnsp"]
+[ext_resource type="Shader" uid="uid://cn1d60ssr6t82" path="res://Assets/Shaders/intoxication.gdshader" id="3_fx"]
+[ext_resource type="Shader" uid="uid://fvfcbtr3r2hg" path="res://Assets/Shaders/squiggle.gdshader" id="4_sq"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sq"]
+seed = 1337
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sq"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("FastNoiseLite_sq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sq"]
+shader = ExtResource("4_sq")
+shader_parameter/strength = 0.0
+shader_parameter/noise = SubResource("NoiseTexture2D_sq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx"]
+shader = ExtResource("3_fx")
+shader_parameter/warp_intensity = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vgqql"]
 size = Vector2(12, 4)
@@ -305,6 +325,7 @@ zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=865510524]
+material = SubResource("ShaderMaterial_sq")
 y_sort_enabled = true
 rotation = -0.2617994
 skew = -0.08726646
@@ -316,6 +337,18 @@ frame = 1
 [node name="Player_anim" type="AnimationPlayer" parent="Sprite2D" unique_id=826891227]
 libraries/ = SubResource("AnimationLibrary_fkybt")
 autoplay = &"Idle_front"
+
+[node name="Effects" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Screen" type="ColorRect" parent="Effects"]
+material = SubResource("ShaderMaterial_fx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="area_entered" from="Interactive_zone" to="." method="_on_interactive_zone_area_entered"]
 [connection signal="area_exited" from="Interactive_zone" to="." method="_on_interactive_zone_area_exited"]

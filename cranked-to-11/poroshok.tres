@@ -1,10 +1,21 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b81p7ufdlxafy"]
 
 [ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="1_2f7cn"]
-[ext_resource type="Texture2D" uid="uid://kftd5hgxsgxu" path="res://Assets/Sprites/Items/images.jpg" id="1_j6wct"]
+[ext_resource type="Texture2D" uid="uid://dpmhkl4vgay2r" path="res://Assets/Sprites/Items/white_powder.png" id="1_j6wct"]
+[ext_resource type="AudioStream" uid="uid://d03p8kgboruqf" path="res://Audio/Record (online-voice-recorder.com).mp3" id="2_snd"]
 
 [resource]
 script = ExtResource("1_2f7cn")
 name = "White powder"
 icon = ExtResource("1_j6wct")
+battery = 4
+social = 1
+intoxication = 1
+sound = ExtResource("2_snd")
+high_time = 20.0
+high_strength = 0.954
+speed = 1.4
+crash_battery = 4
+crash_social = 1
+spin = 0.4
 metadata/_custom_type_script = "uid://bn5fcwa03n6pu"

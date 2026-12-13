@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://3qg6vy1tuqur"]
+
+[ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="1_aemnq"]
+[ext_resource type="Texture2D" uid="uid://cgn6jxnwdpyf0" path="res://Assets/Sprites/Items/images.png" id="1_aeocx"]
+
+[resource]
+script = ExtResource("1_aemnq")
+name = "Adrenaline shot"
+icon = ExtResource("1_aeocx")
+max_stack = 6
+cranks = true
+battery = 6
+intoxication = 1
+high_time = 15.0
+high_strength = 0.6
+speed = 1.6
+crash_battery = 4
+crash_social = 1
+spin = 0.3
+metadata/_custom_type_script = "uid://bn5fcwa03n6pu"
