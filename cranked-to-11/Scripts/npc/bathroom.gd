@@ -23,7 +23,7 @@ var dares := [
 
 func _process(_delta: float) -> void:
 	if Global.hiding:
-		sign_label.text = "recharging...\npress E"
+		sign_label.text = "WC\nrecharging..."
 	else:
 		sign_label.text = "WC"
 
