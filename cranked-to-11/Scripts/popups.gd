@@ -46,9 +46,9 @@ func show_popup(stat: String, change: int) -> void:
 	
 	if abs(change) >= 3:
 		label.text += "!!!"
-		label.add_theme_font_size_override("font_size", 44)
+		label.add_theme_font_size_override("font_size", 32)
 	else:
-		label.add_theme_font_size_override("font_size", 26)
+		label.add_theme_font_size_override("font_size", 24)
 
 	
 	if change > 0:

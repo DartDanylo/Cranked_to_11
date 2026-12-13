@@ -68,11 +68,12 @@ script = ExtResource("14_hud")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -297.0
-offset_top = 30.0
-offset_right = -10.0
-offset_bottom = 200.0
+offset_left = -120.0
+offset_top = 20.0
+offset_right = -6.0
+offset_bottom = 100.0
 grow_horizontal = 0
+theme_override_constants/separation = 0
 script = ExtResource("1_ebmjs")
 
 [node name="Label" type="Label" parent="Control/UI/VBoxContainer" unique_id=1557626524]
@@ -82,7 +83,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BatteryBar" type="ProgressBar" parent="Control/UI/VBoxContainer" unique_id=634482666]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
 max_value = 10.0
 step = 1.0
@@ -96,7 +97,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="IntoxicationBar" type="ProgressBar" parent="Control/UI/VBoxContainer" unique_id=49938581]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
 max_value = 10.0
 step = 1.0
@@ -110,7 +111,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SocialBar" type="ProgressBar" parent="Control/UI/VBoxContainer" unique_id=1963606423]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
 max_value = 10.0
 step = 1.0

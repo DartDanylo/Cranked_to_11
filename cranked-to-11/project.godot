@@ -43,6 +43,10 @@ folder_colors={
 
 Player=""
 
+[gui]
+
+theme/custom_font="res://Assets/Fonts/ConnectionIi-2wj8.otf"
+
 [input]
 
 move_forward={

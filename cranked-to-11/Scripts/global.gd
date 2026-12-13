@@ -73,13 +73,17 @@ func _process(delta: float) -> void:
 		return
 	if Dialogue.visible:
 		return
-	_hour_time += delta
+	var time := delta
+	var scene := get_tree().current_scene
+	if scene and scene.scene_file_path in ["res://Scenes/roullete.tscn", "res://Scenes/dice.tscn"]:
+		time = delta / 2
+	_hour_time += time
 	if _hour_time >= SECONDS_PER_HOUR:
 		_hour_time -= SECONDS_PER_HOUR
 		update_stat("hour", 1)
 		update_stat("social", -1)
 
-	_drain_time += delta
+	_drain_time += time
 	if _drain_time >= DRAIN_SECONDS:
 		_drain_time = 0.0
 		if hiding: 

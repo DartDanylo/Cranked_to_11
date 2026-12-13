@@ -1,7 +1,7 @@
 extends Control
 
 signal item_consumed(item: ItemData)
-const CELL_SIZE := Vector2(100, 100)
+const CELL_SIZE := Vector2(48, 48)
 const ICON_MARGIN := 6
 
 @export var inventory: Inventory
