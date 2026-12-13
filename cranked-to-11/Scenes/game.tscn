@@ -17,9 +17,10 @@
 [ext_resource type="Script" uid="uid://beooj2gai1g1t" path="res://Scripts/npc/dance_floor.gd" id="15_dance"]
 [ext_resource type="Texture2D" uid="uid://caorxximxpcax" path="res://icon.svg" id="16_crou"]
 [ext_resource type="Script" uid="uid://burt8p0fjkwky" path="res://Scripts/npc/wallet.gd" id="17_wallet"]
-[ext_resource type="Script" path="res://Scripts/npc/raver.gd" id="18_raver"]
-[ext_resource type="Script" path="res://Scripts/npc/old_friend.gd" id="19_friend"]
-[ext_resource type="Script" path="res://Scripts/npc/cop.gd" id="20_cop"]
+[ext_resource type="Script" uid="uid://dkmgmlhyj6man" path="res://Scripts/npc/raver.gd" id="18_raver"]
+[ext_resource type="Script" uid="uid://cox8ccvduq6bj" path="res://Scripts/npc/old_friend.gd" id="19_friend"]
+[ext_resource type="Script" uid="uid://d4aetd2pydo00" path="res://Scripts/npc/cop.gd" id="20_cop"]
+[ext_resource type="Script" path="res://Scripts/npc/loan_shark.gd" id="21_shark"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drhl0"]
 size = Vector2(78, 70)
@@ -49,7 +50,6 @@ fill_from = Vector2(0.484375, 0.47743055)
 size = Vector2(12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raver"]
-size = Vector2(20, 20)
 
 [node name="Game" type="Node2D" unique_id=788733651]
 y_sort_enabled = true
@@ -235,6 +235,20 @@ text = "DANCE FLOOR"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Moves" type="CanvasLayer" parent="Dance_zone" unique_id=1893289914]
+layer = 5
+visible = false
+
+[node name="Label" type="Label" parent="Dance_zone/Moves" unique_id=438084512]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 40.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
 [node name="Lights" type="Node2D" parent="." unique_id=460399060]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Lights" unique_id=329958608]
@@ -280,45 +294,56 @@ shape = SubResource("RectangleShape2D_wallet")
 scale = Vector2(0.0625, 0.0625)
 texture = ExtResource("16_crou")
 
-[node name="Raver" type="Area2D" parent="."]
+[node name="Raver" type="Area2D" parent="." unique_id=1393873970]
 position = Vector2(-25, -30)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("18_raver")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Raver"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Raver" unique_id=385196286]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_raver")
 
-[node name="Sprite2D" type="Sprite2D" parent="Raver"]
+[node name="Sprite2D" type="Sprite2D" parent="Raver" unique_id=1999396924]
 modulate = Color(0.6, 1, 0.6, 1)
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
-[node name="OldFriend" type="Area2D" parent="."]
+[node name="OldFriend" type="Area2D" parent="." unique_id=1773765340]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("19_friend")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OldFriend"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OldFriend" unique_id=1760108338]
 position = Vector2(0, -8)
-disabled = true
 shape = SubResource("RectangleShape2D_raver")
+disabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="OldFriend"]
+[node name="Sprite2D" type="Sprite2D" parent="OldFriend" unique_id=2122727845]
 modulate = Color(0.6, 0.7, 1, 1)
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
 
-[node name="Cop" type="Area2D" parent="."]
+[node name="Cop" type="Area2D" parent="." unique_id=1118507365]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("20_cop")
 
-[node name="Sprite2D" type="Sprite2D" parent="Cop"]
+[node name="Sprite2D" type="Sprite2D" parent="Cop" unique_id=1788366155]
 modulate = Color(0.3, 0.3, 1, 1)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("16_crou")
+offset = Vector2(0, -64)
+
+[node name="LoanShark" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("21_shark")
+
+[node name="Sprite2D" type="Sprite2D" parent="LoanShark"]
+modulate = Color(1, 0.8, 0.3, 1)
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("16_crou")
 offset = Vector2(0, -64)
