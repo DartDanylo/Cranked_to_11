@@ -15,7 +15,6 @@
 [ext_resource type="Script" uid="uid://bpwth0lx7cdpd" path="res://Scripts/npc/bathroom.gd" id="13_wc"]
 [ext_resource type="Script" uid="uid://fffobkj6gnc3" path="res://Scripts/hud.gd" id="14_hud"]
 [ext_resource type="Script" uid="uid://beooj2gai1g1t" path="res://Scripts/npc/dance_floor.gd" id="15_dance"]
-[ext_resource type="Texture2D" uid="uid://caorxximxpcax" path="res://icon.svg" id="16_crou"]
 [ext_resource type="Script" uid="uid://burt8p0fjkwky" path="res://Scripts/npc/wallet.gd" id="17_wallet"]
 [ext_resource type="Texture2D" uid="uid://bvyahlaa3ry6r" path="res://Assets/Sprites/Items/Wallet.png" id="18_fkdbe"]
 [ext_resource type="Script" uid="uid://dkmgmlhyj6man" path="res://Scripts/npc/raver.gd" id="18_raver"]
@@ -24,7 +23,7 @@
 [ext_resource type="Script" uid="uid://c8ptafv100njv" path="res://Scripts/npc/loan_shark.gd" id="21_shark"]
 [ext_resource type="Script" uid="uid://d1arak8jym1n1" path="res://Scripts/npc/stranger.gd" id="22_stranger"]
 [ext_resource type="Script" uid="uid://cxm5vl835sf1d" path="res://Scripts/npc/crowd.gd" id="23_crowd"]
-[ext_resource type="AudioStream" uid="uid://c6u48fk78dvuj" path="res://Assets/Themes/Main_Theme.mp3" id="24_6uxt2"]
+[ext_resource type="AudioStream" uid="uid://brdmqagfom24h" path="res://Audio/Main_Theme (2).mp3" id="24_bwj6o"]
 [ext_resource type="Script" uid="uid://snhkxjpat0t7" path="res://Scripts/npc/visitor.gd" id="25_visitor"]
 [ext_resource type="PackedScene" uid="uid://dv2yesp5r0b1l" path="res://Scenes/person.tscn" id="26_person"]
 [ext_resource type="Texture2D" uid="uid://b5gwh74oy8uyc" path="res://Assets/Sprites/Characters/Old_friend.png" id="28_friend"]
@@ -50,7 +49,6 @@ size = Vector2(41, 31)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v158k"]
 size = Vector2(19, 30)
-
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wc"]
 size = Vector2(60, 60)
@@ -286,7 +284,7 @@ position = Vector2(1, 0.5)
 shape = SubResource("RectangleShape2D_dance")
 
 [node name="Music" type="AudioStreamPlayer2D" parent="Dance_zone" unique_id=1347840413]
-stream = ExtResource("24_6uxt2")
+stream = ExtResource("24_bwj6o")
 volume_db = -20.442
 autoplay = true
 max_distance = 327.0
