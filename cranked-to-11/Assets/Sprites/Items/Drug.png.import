@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dud2hqgaw2l8l"
-path="res://.godot/imported/88374837-b2b9-45a2-914c-d930da9741fa_removalai_preview.png-1952116d5d2c3d6a6b635dbc90ca8c01.ctex"
+uid="uid://b64tychfqja3d"
+path="res://.godot/imported/Drug.png-671c49569adf501fd1c062ed327d0fc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Items/88374837-b2b9-45a2-914c-d930da9741fa_removalai_preview.png"
-dest_files=["res://.godot/imported/88374837-b2b9-45a2-914c-d930da9741fa_removalai_preview.png-1952116d5d2c3d6a6b635dbc90ca8c01.ctex"]
+source_file="res://Assets/Sprites/Items/Drug.png"
+dest_files=["res://.godot/imported/Drug.png-671c49569adf501fd1c062ed327d0fc9.ctex"]
 
 [params]
 
