@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dg4ruaxgtp3ro"]
 
-[ext_resource type="Texture2D" uid="uid://bjdjfd2wlug1l" path="res://Assets/Sprites/Items/white-pill-medicine-tablet-scored-round-pharmacy-healthcare-png.png" id="1_kly02"]
+[ext_resource type="Texture2D" uid="uid://utddn4c5ypo" path="res://Assets/Sprites/Items/Pill.png" id="1_kly02"]
 [ext_resource type="Script" uid="uid://bn5fcwa03n6pu" path="res://Scripts/item_data.gd" id="2_26uow"]
 
 [resource]

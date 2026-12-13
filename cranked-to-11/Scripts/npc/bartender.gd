@@ -46,7 +46,7 @@ func _id_check() -> bool:
 			await Dialogue.start(["yes"])
 		"oops, i forgot it home":
 			Global.update_stat("battery", -1)
-			await Dialogue.start(["well go and get it fuckwit", "hint that the dice guy sells IDs"])
+			await Dialogue.start(["well go and get it fuckwit"])
 		"fuck off":
 			Global.flags.insulted_bartender = true
 			Global.update_stat("social", -1)
